@@ -527,7 +527,7 @@ void XboxController::usbIdentity()
 {
 	USBDevice.setID(XinputPc::VID, XinputPc::PID);
 	USBDevice.setVersion(0x0200);
-	USBDevice.setDeviceVersion(0x0110);
+	USBDevice.setDeviceVersion(0x0121);
 	USBDevice.setManufacturerDescriptor("OpenPuck");
 	USBDevice.setProductDescriptor("Steam Controller for Windows");
 	tusb_desc_device_t *device =

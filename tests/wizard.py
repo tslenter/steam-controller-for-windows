@@ -6,7 +6,7 @@ with sync_playwright() as pw:
   p=b.new_page(viewport={'width':1080,'height':820});p.set_default_timeout(6000);errors=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
   p.on('console',lambda m:print(m.text[:140]) if m.type=='error' else None)
-  p.add_init_script('''window.ops=[];let frame=new Uint8Array(197);frame.set([165,195,24,0]);frame[196]=82;frame[24]=1;frame[16]=40;frame[62]=1;frame[63]=1;frame.set([7,8,7,8,227,0,1,0,1],75);frame.set(new TextEncoder().encode("1.1-win"),41);
+  p.add_init_script('''window.ops=[];let frame=new Uint8Array(197);frame.set([165,195,24,0]);frame[196]=82;frame[24]=1;frame[16]=40;frame[62]=1;frame[63]=1;frame.set([7,8,7,8,227,0,1,0,1],75);frame.set(new TextEncoder().encode("1.2.1"),41);
    const d={opened:false,async open(){this.opened=true},async close(){this.opened=false},configuration:{interfaces:[{interfaceNumber:0,alternate:{interfaceClass:255,interfaceSubclass:0,endpoints:[{type:"bulk",direction:"in",endpointNumber:3},{type:"bulk",direction:"out",endpointNumber:4}]}}]},async claimInterface(){},async controlTransferOut(v){if(v.request!==34)throw Error();return {status:"ok"}},async transferOut(e,a){if(e!==4)throw Error();ops.push([...a]);if(a[0]===2)frame[a[1]===16?24:a[1]+35]=a[2];return {status:"ok",bytesWritten:a.length}},async transferIn(e,n){if(e!==3)throw Error();return {status:"ok",data:new DataView(frame.slice().buffer)}}}; Object.defineProperty(navigator,'usb',{value:{requestDevice:async()=>d,addEventListener(){}}})''')
   p.goto(Path('Windows/Studio.html').resolve().as_uri())
   assert p.locator('#language').input_value()=='en'

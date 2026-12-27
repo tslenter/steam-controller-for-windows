@@ -9,9 +9,9 @@ and adds a local Windows WebUSB UI and per-user installer.
 Developer build (Linux shell, make, python3, arduino-cli, Adafruit nRF52
 core 1.7.0 with its toolchain and adafruit-nrfutil, NSIS 3.08).
 From this directory, retain the supplied version header or regenerate with
-OPK_BUILD_VERSION=1.1-win sh gen_version.sh
+OPK_BUILD_VERSION=1.2.1 sh gen_version.sh
 make uf2
-cp build/openpuck/OpenPuck.ino.uf2 downloads/SteamController-Windows-1.1.uf2
+cp build/openpuck/OpenPuck.ino.uf2 downloads/SteamController-Windows-1.2.1.uf2
 (cd Windows && makensis Setup.nsi)
 The Feather build target provides the nRF52840 S140 memory layout.
 This UF2 contains the application only. Read Windows/Manual.txt.

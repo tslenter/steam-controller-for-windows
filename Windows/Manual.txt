@@ -1,4 +1,4 @@
-﻿Steam Controller for Windows 1.2.1   /   English   /   Firmware 1.1-win
+﻿Steam Controller for Windows 1.2.1   /   English   /   Firmware 1.2.1
 Manual.txt (English)    |    Handleiding.txt (Nederlands)
 
 Setup and controls
@@ -26,10 +26,11 @@ FIRMWARE
 On the start page, select Open firmware. This only opens the instructions. To enter
 DFU, connect in Steam mode, select Enter DFU and confirm.
 
-Already running 1.1-win? Install wizard 1.2.1 and skip flashing. If changing
-firmware, keep your previous UF2, record your mappings and export your pairings with
-the previous configurator if possible. The first upgrade to 1.1-win resets the four
-rear buttons and ••• to their new defaults and enables rumble and mode memory.
+Already running 1.2.1? Install wizard 1.2.1 and skip flashing. If changing firmware,
+keep your previous UF2, record your mappings and export your pairings with the
+previous configurator if possible. Upgrading from the previous Windows keyboard
+firmware preserves mappings. Older layouts without keyboard support receive the
+default rear buttons and ••• mapping, rumble and mode memory.
 
 1. Install version 1.2.1 and launch Steam Controller for Windows. Setup does not
 automatically flash the puck.
@@ -42,10 +43,10 @@ step. For a blank board, follow the manufacturer's bootloader instructions. Neve
 format the drive.
 
 4. Open Start → Steam Controller for Windows → Firmware. Copy
-SteamController-Windows-1.1.uf2 to that drive and wait for it to disappear.
+SteamController-Windows-1.2.1.uf2 to that drive and wait for it to disappear.
 
 5. If necessary, return to Steam mode with all four rear buttons + A. Click Connect
-again and verify 1.1-win.
+again and verify 1.2.1.
 
 PAIRING
 

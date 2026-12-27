@@ -8,9 +8,9 @@ opslag van instellingen en een lokale tweetalige WebUSB-wizard met installer.
 Bouwen vanuit deze map met een Linux-shell, make, python3, arduino-cli,
 Adafruit nRF52 core 1.7.0 met toolchain en adafruit-nrfutil, NSIS 3.08.
 Behoud de versieheader of genereer die opnieuw met de eerste opdracht.
-OPK_BUILD_VERSION=1.1-win sh gen_version.sh
+OPK_BUILD_VERSION=1.2.1 sh gen_version.sh
 make uf2
-cp build/openpuck/OpenPuck.ino.uf2 downloads/SteamController-Windows-1.1.uf2
+cp build/openpuck/OpenPuck.ino.uf2 downloads/SteamController-Windows-1.2.1.uf2
 (cd Windows && makensis Setup.nsi)
 Het Feather-doel levert de nRF52840 S140-geheugenindeling. De UF2 bevat
 alleen de applicatie. Zie Windows/Handleiding.txt.

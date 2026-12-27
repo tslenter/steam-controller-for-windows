@@ -18,15 +18,15 @@ Je hebt ook een USB-datakabel, een Steam Controller met vier achterknoppen en Wi
 
 Kies op de startpagina **Naar firmware** om de uitleg te openen. Verbind in Steam-modus, kies **DFU starten** en bevestig.
 
-**Staat 1.1-win al op de puck?** Installeer alleen wizard 1.2.1 en sla het flashen over.
+**Staat 1.2.1 al op de puck?** Installeer alleen wizard 1.2.1 en sla het flashen over.
 
-**Bij een upgrade** bewaar je eerst de vorige UF2. Noteer je knopinstellingen en exporteer zo mogelijk je koppelingen via de oude configurator. Versie 1.1 zet bij de eerste overstap de achterknoppen en ••• op de nieuwe standaardwaarden en schakelt rumble en modusgeheugen in.
+**Bij een upgrade** bewaar je eerst de vorige UF2. Noteer je knopinstellingen en exporteer zo mogelijk je koppelingen via de oude configurator. Bij een upgrade vanaf de vorige Windows-firmware met toetsenbordondersteuning blijven de instellingen behouden. Oudere indelingen zonder toetsenbordondersteuning krijgen de standaardinstellingen voor de achterknoppen, •••, rumble en modusgeheugen.
 
 1. Installeer versie 1.2.1. Open **Steam Controller for Windows**. De installer flasht niets automatisch.
 2. Zit er al ondersteunde OpenPuck-firmware op? Sluit Steam en andere configurators. Houd alle vier de achterknoppen vast en druk op **A**. Klik op **Verbinden**, kies je puck en open **Firmware → DFU starten**.
 3. Zie je al een USB-station met `INFO_UF2.TXT`? Sla de verbindingsstap over. Gebruik bij een nieuw bord anders de bootloaderinstructies van de fabrikant. Formatteer het station nooit.
-4. Open **Start → Steam Controller for Windows → Firmware**. Kopieer alleen [SteamController-Windows-1.1.uf2](../downloads/SteamController-Windows-1.1.uf2?raw=true) naar het UF2-station. Wacht tot het verdwijnt.
-5. Keer zo nodig met alle achterknoppen + **A** terug naar Steam-modus. Klik opnieuw op **Verbinden** en controleer of je `1.1-win` ziet.
+4. Open **Start → Steam Controller for Windows → Firmware**. Kopieer alleen [SteamController-Windows-1.2.1.uf2](../downloads/SteamController-Windows-1.2.1.uf2?raw=true) naar het UF2-station. Wacht tot het verdwijnt.
+5. Keer zo nodig met alle achterknoppen + **A** terug naar Steam-modus. Klik opnieuw op **Verbinden** en controleer of je `1.2.1` ziet.
 
 ## Koppelen
 
