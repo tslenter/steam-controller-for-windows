@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-Setup-1.1.exe"><img src="docs/download.svg" width="342" alt="Download de Windows-installer 1.1 met firmware"></a>
+  <a href="https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-1.1.uf2"><img src="docs/firmware.svg" width="302" alt="Download losse firmware 1.1 (UF2)"></a>
 </p>
 <p align="center">
   <a href="https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-1.1.uf2">Losse UF2</a> ·
@@ -10,9 +11,9 @@
   <a href="downloads/SHA256SUMS">SHA-256</a>
 </p>
 
-Gebruik je Steam Controller met vier achterknoppen als **Xbox 360-controller** in Windows, met beide trackpads en rumble. Na het koppelen kan Steam gesloten blijven. Schakel terug naar Steam voor Steam Input of om je knoppen in te stellen.
+**Beide trackpads werken in Xbox-modus standaard mét klik.** Beweeg de muisaanwijzer met de rechter trackpad en druk erop voor een **linkermuisklik**. Scroll met de linker trackpad en druk erop voor een **rechtermuisklik**. Je hoeft hiervoor niets in te stellen.
 
-> **Testversie 1.1** voor Windows 10 en 11. De installer is niet ondertekend. De software is getest met een gesimuleerde puck. De installatie en firmware zijn nog niet op een fysieke Windows-pc met puck getest.
+Windows herkent je Steam Controller in deze modus als **Xbox 360-controller**. Na het koppelen kan Steam gesloten blijven. Schakel terug naar Steam-modus voor Steam Input of om je knoppen in te stellen.
 
 ## Aan de slag
 
@@ -31,8 +32,8 @@ Gebruik je Steam Controller met vier achterknoppen als **Xbox 360-controller** i
 | --- | --- |
 | L4 en L5 · R4 en R5 | Linkerstick indrukken · rechterstick indrukken |
 | ••• | Linker Windows-toets |
-| Rechter trackpad | Muis bewegen en linksklikken |
-| Linker trackpad | Scrollen en rechtsklikken |
+| Rechter trackpad | Vegen om de muisaanwijzer te bewegen · **indrukken voor linksklik** |
+| Linker trackpad | Vegen om te scrollen · **indrukken voor rechtsklik** |
 | Rumble · trackpadfeedback · laatste modus onthouden | Alle drie aan |
 
 <details>

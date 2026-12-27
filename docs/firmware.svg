@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="302" height="58" viewBox="0 0 302 58">
+<rect width="302" height="58" rx="13" fill="#173845"/>
+<path d="M31 16v18m-8-8 8 8 8-8M19 36v5h24v-5" fill="none" stroke="#91f1da" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="35" font-family="Arial,sans-serif" fill="#91f1da" font-size="18" font-weight="bold">Losse firmware</text>
+<rect x="242" y="15" width="46" height="28" rx="8" fill="#245868"/><text x="265" y="34" text-anchor="middle" font-family="Arial,sans-serif" fill="white" font-size="14">UF2</text>
+</svg>
