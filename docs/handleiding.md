@@ -1,4 +1,4 @@
-[← Startpagina](../README.md) · [Download voor Windows](../downloads/SteamController-Windows-Setup-1.1.exe?raw=true)
+[← Startpagina](../README.md) · [Download voor Windows](https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-Setup-1.1.exe)
 
 # Installeren en spelen
 
@@ -19,7 +19,7 @@ Je hebt ook een USB-datakabel, een Steam Controller met vier achterknoppen en Wi
 1. Installeer versie 1.1. Open **Steam Controller for Windows**. De installer flasht niets automatisch.
 2. Zit er al ondersteunde OpenPuck-firmware op? Sluit Steam en andere configurators. Houd alle vier de achterknoppen vast en druk op **A**. Klik op **Verbinden**, kies je puck en open **Firmware → DFU starten**.
 3. Zie je al een USB-station met `INFO_UF2.TXT`? Sla de verbindingsstap over. Gebruik bij een nieuw bord anders de bootloaderinstructies van de fabrikant. Formatteer het station nooit.
-4. Open **Start → Steam Controller for Windows → Firmware**. Kopieer alleen [SteamController-Windows-1.1.uf2](../downloads/SteamController-Windows-1.1.uf2?raw=true) naar het UF2-station. Wacht tot het verdwijnt.
+4. Open **Start → Steam Controller for Windows → Firmware**. Kopieer alleen [SteamController-Windows-1.1.uf2](https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-1.1.uf2) naar het UF2-station. Wacht tot het verdwijnt.
 5. Keer zo nodig met alle achterknoppen + **A** terug naar Steam-modus. Klik opnieuw op **Verbinden** en controleer of je `1.1-win` ziet.
 
 ## Koppelen

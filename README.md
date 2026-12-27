@@ -1,10 +1,10 @@
 ![Steam Controller for Windows — based on OpenPuck. Foto van de nRF52840 Pro Micro.](docs/hero.png)
 
 <p align="center">
-  <a href="downloads/SteamController-Windows-Setup-1.1.exe?raw=true"><img src="docs/download.svg" width="342" alt="Download de Windows-installer 1.1 met firmware"></a>
+  <a href="https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-Setup-1.1.exe"><img src="docs/download.svg" width="342" alt="Download de Windows-installer 1.1 met firmware"></a>
 </p>
 <p align="center">
-  <a href="downloads/SteamController-Windows-1.1.uf2?raw=true">Losse UF2</a> ·
+  <a href="https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-1.1.uf2">Losse UF2</a> ·
   <a href="docs/handleiding.md">Handleiding</a> ·
   <a href="https://makerworld.com/nl/models/3561024-openpuck-dongle-case-slide-in-sled-magnets?from=search#profileId-4075187">Behuizing printen ↗</a> ·
   <a href="downloads/SHA256SUMS">SHA-256</a>
@@ -16,7 +16,7 @@ Gebruik je Steam Controller met vier achterknoppen als **Xbox 360-controller** i
 
 ## Aan de slag
 
-1. **Installeer** de [Windows-wizard](downloads/SteamController-Windows-Setup-1.1.exe?raw=true). De firmware zit erbij. De wizard werkt offline met Edge of Chrome.
+1. **Installeer** de [Windows-wizard](https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-Setup-1.1.exe). De firmware zit erbij. De wizard werkt offline met Edge of Chrome.
 2. **Sluit de puck aan** met een USB-datakabel. Gebruik alleen een nRF52840 Pro Micro met [geschikte UF2-bootloader](docs/handleiding.md#hardware). Kies **Firmware → DFU starten** op een verbonden OpenPuck of gebruik het bestaande UF2-station. Kopieer de UF2 naar het station en wacht op de herstart.
 3. **Koppel en speel.** [Koppel een nieuwe controller eenmalig via Steam](docs/handleiding.md#koppelen). Houd alle vier de achterknoppen vast en druk op **X**.
 
