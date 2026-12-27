@@ -1,0 +1,8 @@
+/build/
+__pycache__/
+*.pyc
+/padtest
+/keytest
+/offline.png
+.DS_Store
+Thumbs.db

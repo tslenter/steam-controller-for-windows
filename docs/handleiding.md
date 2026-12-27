@@ -1,0 +1,38 @@
+[← Startpagina](../README.md) · [Download voor Windows](../downloads/SteamController-Windows-Setup-1.1.exe?raw=true)
+
+# Installeren en spelen
+
+## Hardware
+
+Gebruik een **nRF52840 Pro Micro** met Adafruit UF2-bootloader, S140 en applicatiestart `0x26000`. De UF2 bevat alleen de applicatie. Controleer de borddocumentatie en `INFO_UF2.TXT` voordat je flasht. Gebruik dit bestand nooit op de originele Valve-dongle of de controller zelf.
+
+Je hebt ook een USB-datakabel, een Steam Controller met vier achterknoppen en Windows 10 of 11 met Edge of Chrome nodig.
+
+## Firmware
+
+**Bij een upgrade** bewaar je eerst de vorige UF2. Noteer je knopinstellingen en exporteer zo mogelijk je koppelingen via de oude configurator. Versie 1.1 zet bij de eerste overstap de achterknoppen en ••• op de nieuwe standaardwaarden en schakelt rumble en modusgeheugen in.
+
+1. Installeer versie 1.1. Open **Steam Controller for Windows**. De installer flasht niets automatisch.
+2. Zit er al ondersteunde OpenPuck-firmware op? Sluit Steam en andere configurators. Houd alle vier de achterknoppen vast en druk op **A**. Klik op **Verbinden**, kies je puck en open **Firmware → DFU starten**.
+3. Zie je al een USB-station met `INFO_UF2.TXT`? Sla de verbindingsstap over. Gebruik bij een nieuw bord anders de bootloaderinstructies van de fabrikant. Formatteer het station nooit.
+4. Open **Start → Steam Controller for Windows → Firmware**. Kopieer alleen [SteamController-Windows-1.1.uf2](../downloads/SteamController-Windows-1.1.uf2?raw=true) naar het UF2-station. Wacht tot het verdwijnt.
+5. Keer zo nodig met alle achterknoppen + **A** terug naar Steam-modus. Klik opnieuw op **Verbinden** en controleer of je `1.1-win` ziet.
+
+## Koppelen
+
+Als de controller al draadloos werkt, kun je deze stap overslaan. Sluit anders de wizard, sluit puck en controller via USB aan in Steam-modus en kies in Steam **Instellingen → Controller → Controller toevoegen**. Volg de aanwijzingen en verwijder daarna alleen de kabel van de controller.
+
+## Knoppen wijzigen
+
+Sluit Steam. Kies in de wizard **Knoppen**. De vier achterknoppen kunnen elk een Xbox-knop of trigger bedienen. Kies bij ••• één toetsenbordtoets. Speciale toetsen hangen af van de Windows-indeling. Fn is geen losse standaard HID-toets.
+
+![Knoppen kiezen in de wizard](configurator.png)
+
+Verbind in Steam-modus en klik op **Opslaan op puck**. Controleer de bevestiging. Met **Standaard** laad je de beginwaarden. Sla daarna opnieuw op. **Test trilling** stuurt een korte test naar de gekoppelde controller.
+
+## Controleren
+
+- **Xbox-modus** — houd de vier achterknoppen vast en druk op **X**. De USB-configuratie sluit. Druk op Win + R en voer `joy.cpl` uit om de knoppen te controleren.
+- **Bureaublad** — beweeg de rechter trackpad en klik links. Scroll met de linker trackpad en druk voor een rechtsklik. Druk kort op ••• om Start te openen.
+- **Geen verbinding** — gebruik alle achterknoppen + **A**, wacht op USB-herkenning en klik opnieuw op **Verbinden**. Controleer kabel, browser en USB-toestemming. Sluit eventuele andere configurators.
+- **Terug naar een oudere versie** — herhaal de DFU-stappen met je bewaarde UF2. Controleer daarna alle knoptoewijzingen. Het verwijderen van de Windows-app verandert de firmware niet.

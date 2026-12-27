@@ -1,0 +1,50 @@
+Steam Controller for Windows 1.1 based on OpenPuck   /   Windows 10 en 11
+Onafhankelijke aanpassing van safijari/openpuck (AGPL v3, zie LICENSE).
+Geen achtergrondservice. De wizard draait lokaal in Edge of Chrome met WebUSB.
+De eerste USB-toestemming geef je zelf. Gebruik een datakabel en sluit andere
+configurators. Op beheerde pc's kan WebUSB geblokkeerd zijn.
+
+01   Verbinden
+Zet de puck in Steam-modus met alle vier de achterknoppen + A. Sluit Steam
+voor configuratie. Start de wizard en kies Verbinden. Alleen de Steam-modus
+heeft de configuratie-interface. Bij een nieuwe koppeling gebruik je Steam
+zoals uitgelegd onder 'Nieuwe puck' in de wizard. Een bestaande koppeling
+volstaat voor Xbox-gebruik zonder Steam.
+
+02   Firmware (vereist voor de nieuwe indeling)
+Alleen voor de nRF52840 Pro Micro met Adafruit UF2-bootloader en S140
+met applicatiestart 0x26000, zoals bij de PC4-build. Niet voor de originele
+Valve-dongle. Bewaar eerst je werkende UF2 en maak met de oude configurator
+een export van de koppelingen. Noteer de knopinstellingen. Sluit dat paneel.
+Klik op DFU starten en bevestig. Open via Start de map Firmware en kopieer
+SteamController-Windows-1.1.uf2 naar het nieuwe USB-station met INFO_UF2.TXT.
+Wacht op de automatische herstart en controleer versie 1.1-win in de wizard.
+Verschijnt geen station, formatteer dan niets. Controleer kabel en bootloader.
+Terug naar PC4 kan door dezelfde procedure met je bewaarde PC4-bestand.
+
+03   Knoppen
+Kies de Xbox-functies voor L4, R4, L5, R5 en de knop met drie puntjes.
+Opslaan schrijft de wijzigingen afzonderlijk en leest de status terug.
+Verbind na een fout opnieuw en controleer elke instelling. De rumbletest
+vereist een gekoppelde, ingeschakelde controller.
+
+04   Spelen
+Ga via de wizard of alle vier de achterknoppen + X naar Xbox-modus.
+De wizard verliest dan de USB-verbinding. Controleer de gamepad via Win+R
+en joy.cpl. Test rechts bewegen en linksklikken en links scrollen en
+rechtsklikken op het Windows-bureaublad. Games kunnen muis en controller
+verschillend behandelen. Voor configuratie gebruik je weer de combinatie + A.
+
+De wizard verwijderen via Windows > Apps verwijdert geen firmware van de puck.
+
+Versie 1.1
+Bij de eerste overstap worden L4 en L5 ingesteld op L3 en R4 en R5 op R3.
+De knop met drie puntjes stuurt standaard de linker Windows-toets.
+Rumble en de laatst gekozen modus onthouden gaan aan. Trackpadfeedback
+staat standaard aan. Bij een upgrade blijft de bestaande feedbackkeuze staan.
+Standaard zet alle opties op hun beginwaarde. Klik daarna op Opslaan op puck.
+De nieuwe indeling geldt voor Xbox-modus. Steam Input beheert de Steam-modus.
+Kies één HID-toets per keer. Ondersteuning van speciale toetsen hangt af van
+Windows en de toetsenbordindeling. Fn is geen losse standaard HID-toets.
+Offline aanpassingen blijven in het geopende venster tot je ze opslaat.
+Gebruik na de upgrade alleen de nieuwe wizard om de knoppen in te stellen.
