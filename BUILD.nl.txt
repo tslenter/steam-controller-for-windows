@@ -1,0 +1,24 @@
+Steam Controller for Windows 1.2, gebaseerd op OpenPuck
+Onafhankelijke aanpassing van https://github.com/safijari/openpuck
+Revisie 2993cfd0a68ca0fa2f4236f0792fdbb92a2053bd met PC4-muisaanpassingen.
+Gewijzigd op 27 december 2026. Zie LICENSE (AGPL v3) en de bronbestanden.
+Deze versie biedt Steam en XInput, muis en scrollwiel via de trackpads,
+opslag van instellingen en een lokale tweetalige WebUSB-wizard met installer.
+
+Bouwen vanuit deze map met een Linux-shell, make, python3, arduino-cli,
+Adafruit nRF52 core 1.7.0 met toolchain en adafruit-nrfutil, NSIS 3.08.
+Behoud de versieheader of genereer die opnieuw met de eerste opdracht.
+OPK_BUILD_VERSION=1.1-win sh gen_version.sh
+make uf2
+cp build/openpuck/OpenPuck.ino.uf2 downloads/SteamController-Windows-1.1.uf2
+(cd Windows && makensis Setup.nsi)
+Het Feather-doel levert de nRF52840 S140-geheugenindeling. De UF2 bevat
+alleen de applicatie. Zie Windows/Handleiding.txt.
+
+Lokale tests
+g++ -std=c++11 -IOpenPuck tests/xinput_pc/pad_mouse_test.cpp OpenPuck/xinput_pc_mouse.cpp -o padtest
+./padtest
+g++ -std=c++11 -IOpenPuck tests/xinput_pc/key_test.cpp -o keytest
+./keytest
+python3 tests/wizard.py
+De wizardtest gebruikt Playwright met Chromium en simuleert de puck.

@@ -13,6 +13,6 @@ for(let i=135;i<153;i++)keyboard[i]=i<144?'International '+(i-134):'Lang '+(i-14
 addKeys(153,'Alt Erase|SysRq|Cancel|Clear|Prior|Return|Separator|Out|Oper|Clear Again|CrSel|ExSel');
 addKeys(176,'00|000|Duizendtal|Decimaal|Valuta|Subvaluta|(|)|{|}|Tab|Backspace|A|B|C|D|E|F|XOR|^|%|<|>|&|&&|Verticale streep|Dubbele streep|:|#|Spatie|@|!|MS|MR|MC|M+|M-|M*|M/|±|Clear|CE|Bin|Oct|Dec|Hex'.split('|').map(x=>'Num '+x).join('|'));
 function options(i){
- const list=i===4?keyboard:names;
- return list.map((n,j)=>n?'<option value="'+j+'" '+(draft[40+i]===j?'selected':'')+'>'+n.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</option>':'').join('');
+ const list=i===4?keyboard:names();
+ return list.map((n,j)=>n?'<option value="'+j+'" '+(draft[40+i]===j?'selected':'')+'>'+keyLabel(n).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</option>':'').join('');
 }
