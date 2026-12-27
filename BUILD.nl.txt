@@ -1,4 +1,4 @@
-Steam Controller for Windows 1.2, gebaseerd op OpenPuck
+Steam Controller for Windows 1.2.1, gebaseerd op OpenPuck
 Onafhankelijke aanpassing van https://github.com/safijari/openpuck
 Revisie 2993cfd0a68ca0fa2f4236f0792fdbb92a2053bd met PC4-muisaanpassingen.
 Gewijzigd op 27 december 2026. Zie LICENSE (AGPL v3) en de bronbestanden.

@@ -1,4 +1,4 @@
-[English](manual.md) · **Nederlands** · [Startpagina](../README.nl.md) · [Download voor Windows](../downloads/SteamController-Windows-Setup-1.2.exe?raw=true)
+[English](manual.md) · **Nederlands** · [Startpagina](../README.nl.md) · [Download voor Windows](../downloads/SteamController-Windows-Setup-1.2.1.exe?raw=true)
 
 # Installeren en spelen
 
@@ -16,11 +16,13 @@ Je hebt ook een USB-datakabel, een Steam Controller met vier achterknoppen en Wi
 
 ## Firmware
 
-**Staat 1.1-win al op de puck?** Installeer alleen wizard 1.2 en sla het flashen over.
+Kies op de startpagina **Naar firmware** om de uitleg te openen. Verbind in Steam-modus, kies **DFU starten** en bevestig.
+
+**Staat 1.1-win al op de puck?** Installeer alleen wizard 1.2.1 en sla het flashen over.
 
 **Bij een upgrade** bewaar je eerst de vorige UF2. Noteer je knopinstellingen en exporteer zo mogelijk je koppelingen via de oude configurator. Versie 1.1 zet bij de eerste overstap de achterknoppen en ••• op de nieuwe standaardwaarden en schakelt rumble en modusgeheugen in.
 
-1. Installeer versie 1.2. Open **Steam Controller for Windows**. De installer flasht niets automatisch.
+1. Installeer versie 1.2.1. Open **Steam Controller for Windows**. De installer flasht niets automatisch.
 2. Zit er al ondersteunde OpenPuck-firmware op? Sluit Steam en andere configurators. Houd alle vier de achterknoppen vast en druk op **A**. Klik op **Verbinden**, kies je puck en open **Firmware → DFU starten**.
 3. Zie je al een USB-station met `INFO_UF2.TXT`? Sla de verbindingsstap over. Gebruik bij een nieuw bord anders de bootloaderinstructies van de fabrikant. Formatteer het station nooit.
 4. Open **Start → Steam Controller for Windows → Firmware**. Kopieer alleen [SteamController-Windows-1.1.uf2](../downloads/SteamController-Windows-1.1.uf2?raw=true) naar het UF2-station. Wacht tot het verdwijnt.

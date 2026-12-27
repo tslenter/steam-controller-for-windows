@@ -5,9 +5,9 @@ set "ROOT=%CD%"
 set "GH_HOST=github.com"
 set "REPO=tslenter/steam-controller-for-windows"
 set "URL=https://github.com/%REPO%"
-set "WORK=%TEMP%\SCW-v12-%RANDOM%-%RANDOM%"
+set "WORK=%TEMP%\SCW-v121-%RANDOM%-%RANDOM%"
 set "GIT_TERMINAL_PROMPT=0"
-set "EXE=SteamController-Windows-Setup-1.2.exe"
+set "EXE=SteamController-Windows-Setup-1.2.1.exe"
 set "UF2=SteamController-Windows-1.1.uf2"
 set "LANGUAGE_CHOICE=en"
 echo 1. English
@@ -15,17 +15,17 @@ echo 2. Nederlands
 choice /C 12 /D 1 /T 10 /M "Language / Taal"
 if errorlevel 2 set "LANGUAGE_CHOICE=nl"
 set "PUSHQ=Commit the listed changes and push to main?"
-set "RELQ=Publish release v1.2 with the installer and firmware?"
+set "RELQ=Publish release v1.2.1 with the installer and firmware?"
 set "FAILMSG=Stopped. Check the last message. No forced updates were made."
-set "EXISTS=Tag v1.2 already exists. Check the release before proceeding."
-set "INPUTERR=Extract the full 1.2 ZIP first. Check the files and download checksums."
+set "EXISTS=Tag v1.2.1 already exists. Check the release before proceeding."
+set "INPUTERR=Extract the full 1.2.1 ZIP first. Check the files and download checksums."
 set "STOPMSG=Stopped. No new release was requested."
 if "%LANGUAGE_CHOICE%"=="nl" (
  set "PUSHQ=Getoonde wijzigingen vastleggen en naar main pushen?"
- set "RELQ=Release v1.2 met installer en firmware publiceren?"
+ set "RELQ=Release v1.2.1 met installer en firmware publiceren?"
  set "FAILMSG=Gestopt. Controleer de laatste melding. Er is niets geforceerd."
- set "EXISTS=Tag v1.2 bestaat al. Controleer de release."
- set "INPUTERR=Pak de volledige ZIP van 1.2 uit. Controleer de bestanden en controlesommen."
+ set "EXISTS=Tag v1.2.1 bestaat al. Controleer de release."
+ set "INPUTERR=Pak de volledige ZIP van 1.2.1 uit. Controleer de bestanden en controlesommen."
  set "STOPMSG=Gestopt. Geen nieuwe release aangevraagd."
 )
 where git >nul || goto failed
@@ -43,7 +43,7 @@ git -c credential.helper= -c "credential.helper=!gh auth git-credential" clone -
 cd /d "%WORK%" || goto failed
 call :checktag
 if errorlevel 1 goto failed
-for %%F in (BUILD.nl.txt BUILD.txt PUBLISH.md Publish-GitHub.cmd README.md README.nl.md RELEASE.md Windows\Handleiding.txt Windows\Keys.js Windows\Language.js Windows\Manual.txt Windows\Setup.nsi Windows\Studio.html Windows\Studio.js docs\configurator-nl.png docs\configurator.png docs\download-nl.svg docs\download.svg docs\firmware-nl.svg docs\firmware.svg docs\handleiding.md docs\manual.md downloads\SHA256SUMS downloads\SteamController-Windows-Setup-1.2.exe tests\wizard.py downloads\SteamController-Windows-1.1.uf2) do (
+for %%F in (BUILD.nl.txt BUILD.txt PUBLISH.md Publish-GitHub.cmd README.md README.nl.md RELEASE.md Windows\Handleiding.txt Windows\Keys.js Windows\Language.js Windows\Manual.txt Windows\Setup.nsi Windows\Studio.html Windows\Studio.js docs\configurator-nl.png docs\configurator.png docs\download-nl.svg docs\download.svg docs\firmware-nl.svg docs\firmware.svg docs\handleiding.md docs\manual.md downloads\SHA256SUMS downloads\SteamController-Windows-Setup-1.2.1.exe tests\wizard.py downloads\SteamController-Windows-1.1.uf2) do (
  if not exist "%ROOT%\%%F" goto invalid
  if not exist "%%~dpF" (
   mkdir "%%~dpF" || goto failed
@@ -60,7 +60,7 @@ echo git -C "%WORK%" diff --cached
 choice /C YN /M "%PUSHQ% Y = Yes / Ja"
 if errorlevel 2 goto stop
 if not errorlevel 1 goto stop
-git -c user.name="tslenter" -c user.email="tslenter@users.noreply.github.com" commit -m "Add English and Dutch setup and documentation for version 1.2" || goto failed
+git -c user.name="tslenter" -c user.email="tslenter@users.noreply.github.com" commit -m "Clarify Steam and DFU setup in version 1.2.1" || goto failed
 git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin HEAD:refs/heads/main || goto failed
 :release
 set "TARGET="
@@ -76,18 +76,18 @@ if errorlevel 2 goto stop
 if not errorlevel 1 goto stop
 call :checktag
 if errorlevel 1 goto failed
-gh release create v1.2 "downloads\%EXE%" "downloads\%UF2%" downloads\SHA256SUMS --repo "%REPO%" --target "%TARGET%" --title "Steam Controller for Windows 1.2" --notes-file RELEASE.md || goto failed
-gh release view v1.2 --repo "%REPO%" --json url,assets --jq ".url, .assets[].name" || goto failed
+gh release create v1.2.1 "downloads\%EXE%" "downloads\%UF2%" downloads\SHA256SUMS --repo "%REPO%" --target "%TARGET%" --title "Steam Controller for Windows 1.2.1" --notes-file RELEASE.md || goto failed
+gh release view v1.2.1 --repo "%REPO%" --json url,assets --jq ".url, .assets[].name" || goto failed
 cd /d "%ROOT%"
 pause
 exit /b 0
 :checktag
-git -c credential.helper= -c "credential.helper=!gh auth git-credential" ls-remote --exit-code --tags origin refs/tags/v1.2
+git -c credential.helper= -c "credential.helper=!gh auth git-credential" ls-remote --exit-code --tags origin refs/tags/v1.2.1
 if errorlevel 3 exit /b 1
 if errorlevel 2 exit /b 0
 if errorlevel 1 exit /b 1
 echo %EXISTS%
-echo %URL%/releases/tag/v1.2
+echo %URL%/releases/tag/v1.2.1
 exit /b 1
 :invalid
 echo %INPUTERR%

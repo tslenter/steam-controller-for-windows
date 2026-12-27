@@ -3,7 +3,7 @@
 ![Steam Controller for Windows — based on OpenPuck. The nRF52840 Pro Micro board.](docs/hero.png)
 
 <p align="center">
-  <a href="downloads/SteamController-Windows-Setup-1.2.exe?raw=true"><img src="docs/download.svg" width="342" alt="Download the Windows installer 1.2 including firmware"></a>
+  <a href="downloads/SteamController-Windows-Setup-1.2.1.exe?raw=true"><img src="docs/download.svg" width="342" alt="Download the Windows installer 1.2.1 including firmware"></a>
   <a href="https://github.com/tslenter/steam-controller-for-windows/releases/download/v1.1/SteamController-Windows-1.1.uf2"><img src="docs/firmware.svg" width="302" alt="Download standalone firmware 1.1 (UF2)"></a>
 </p>
 <p align="center">
@@ -19,7 +19,7 @@ Windows sees your Steam Controller as an **Xbox 360 controller** in this mode. O
 
 ## Quick start
 
-1. **Install** the [Windows wizard](downloads/SteamController-Windows-Setup-1.2.exe?raw=true). It runs offline in Edge or Chrome. English is the default. Choose Nederlands during setup or in the top-right menu. Firmware 1.1-win is included. Already running it? Skip to step 3.
+1. **Install** the [Windows wizard](downloads/SteamController-Windows-Setup-1.2.1.exe?raw=true). It runs offline in Edge or Chrome. English is the default. Choose Nederlands during setup or in the top-right menu. Firmware 1.1-win is included. Already running it? Skip to step 3.
 2. **Connect the puck** with a USB data cable. Use only an nRF52840 Pro Micro with a [compatible UF2 bootloader](docs/manual.md#hardware). Select **Firmware → Enter DFU** on a connected OpenPuck or use the existing UF2 drive. Copy the UF2 to the drive and wait for the puck to restart.
 3. **Pair and play.** [Pair a new controller once in Steam](docs/manual.md#pairing). Hold all four rear buttons and press **X**.
 

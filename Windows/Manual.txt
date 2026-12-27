@@ -1,4 +1,4 @@
-﻿Steam Controller for Windows 1.2   /   English   /   Firmware 1.1-win
+﻿Steam Controller for Windows 1.2.1   /   English   /   Firmware 1.1-win
 Manual.txt (English)    |    Handleiding.txt (Nederlands)
 
 Setup and controls
@@ -23,12 +23,15 @@ Approve USB access when prompted.
 
 FIRMWARE
 
-Already running 1.1-win? Install wizard 1.2 and skip flashing. If changing firmware,
-keep your previous UF2, record your mappings and export your pairings with the
-previous configurator if possible. The first upgrade to 1.1-win resets the four rear
-buttons and ••• to their new defaults and enables rumble and mode memory.
+On the start page, select Open firmware. This only opens the instructions. To enter
+DFU, connect in Steam mode, select Enter DFU and confirm.
 
-1. Install version 1.2 and launch Steam Controller for Windows. Setup does not
+Already running 1.1-win? Install wizard 1.2.1 and skip flashing. If changing
+firmware, keep your previous UF2, record your mappings and export your pairings with
+the previous configurator if possible. The first upgrade to 1.1-win resets the four
+rear buttons and ••• to their new defaults and enables rumble and mode memory.
+
+1. Install version 1.2.1 and launch Steam Controller for Windows. Setup does not
 automatically flash the puck.
 
 2. On a supported OpenPuck, close Steam and other configurators. Hold all four rear

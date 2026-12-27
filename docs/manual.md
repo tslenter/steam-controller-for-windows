@@ -1,4 +1,4 @@
-**English** · [Nederlands](handleiding.md) · [Home](../README.md) · [Windows setup](../downloads/SteamController-Windows-Setup-1.2.exe?raw=true)
+**English** · [Nederlands](handleiding.md) · [Home](../README.md) · [Windows setup](../downloads/SteamController-Windows-Setup-1.2.1.exe?raw=true)
 
 # Setup and controls
 
@@ -16,9 +16,11 @@ You also need a USB data cable, a Steam Controller with four rear buttons and a 
 
 ## Firmware
 
-**Already running 1.1-win?** Install wizard 1.2 and skip flashing. If changing firmware, keep your previous UF2, record your mappings and export your pairings with the previous configurator if possible. The first upgrade to 1.1-win resets the four rear buttons and ••• to their new defaults and enables rumble and mode memory.
+On the start page, select **Open firmware**. This only opens the instructions. To enter DFU, connect in Steam mode, select **Enter DFU** and confirm.
 
-1. Install version 1.2 and launch **Steam Controller for Windows**. Setup does not automatically flash the puck.
+**Already running 1.1-win?** Install wizard 1.2.1 and skip flashing. If changing firmware, keep your previous UF2, record your mappings and export your pairings with the previous configurator if possible. The first upgrade to 1.1-win resets the four rear buttons and ••• to their new defaults and enables rumble and mode memory.
+
+1. Install version 1.2.1 and launch **Steam Controller for Windows**. Setup does not automatically flash the puck.
 2. On a supported OpenPuck, close Steam and other configurators. Hold all four rear buttons and press **A**. Click **Connect**, select your puck and choose **Firmware → Enter DFU**.
 3. If a USB drive containing `INFO_UF2.TXT` is already visible, skip the connection step. For a blank board, follow the manufacturer's bootloader instructions. Never format the drive.
 4. Open **Start → Steam Controller for Windows → Firmware**. Copy [SteamController-Windows-1.1.uf2](../downloads/SteamController-Windows-1.1.uf2?raw=true) to that drive and wait for it to disappear.

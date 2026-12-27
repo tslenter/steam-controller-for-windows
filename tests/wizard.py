@@ -15,6 +15,10 @@ with sync_playwright() as pw:
   p.select_option('#language',lang)
   p.reload()
   assert p.locator('html').get_attribute('lang')==lang
+  assert 'INFO_UF2.TXT' in p.inner_text('main') and p.inner_text('main kbd')=='A'
+  p.click('#openFirmware')
+  assert p.locator('#dfu').is_disabled()
+  p.click('#back')
   for i in range(4):
    p.click(f'[data-go="{i}"]')
    print(lang,i,p.locator("h1").inner_text())
@@ -38,7 +42,16 @@ with sync_playwright() as pw:
   print(p.evaluate('ops'))
   assert p.evaluate('ops')==[[1],[2,40,19],[2,44,4],[2,48,0],[1]]
   p.click('#defaults');p.click('#save');p.click('#test')
-  p.click('[data-go="1"]');p.click('#dfu');p.click('#agree')
+  p.click('nav [data-go="0"]')
+  assert 'INFO_UF2.TXT' in p.inner_text('main') and p.inner_text('main kbd')=='A'
+  p.screenshot(path=f'../connected-{lang}.png',full_page=True)
+  p.click('#openFirmware')
+  assert p.inner_text('#dfu')==('Enter DFU' if lang=='en' else 'DFU starten')
+  assert p.locator('#dfuHelp').bounding_box()['y'] < p.locator('#dfu').bounding_box()['y']
+  p.screenshot(path=f'../dfu-{lang}.png',full_page=True)
+  p.click('#dfu');p.click('#cancel')
+  assert [12] not in p.evaluate('ops')
+  p.click('#dfu');p.click('#agree')
   p.locator('#state').get_by_text('Not connected' if lang=='en' else 'Geen verbinding').wait_for();p.click('#connect');p.click('[data-go="3"]');p.click('#xbox');p.click('#agree')
   p.locator('#state').get_by_text('Not connected' if lang=='en' else 'Geen verbinding').wait_for()
   print(p.evaluate('ops'),errors)

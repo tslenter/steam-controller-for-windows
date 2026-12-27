@@ -2,5 +2,5 @@
 <rect width="342" height="58" rx="13" fill="#79e3cc"/>
 <path d="M31 16v18m-8-8 8 8 8-8M19 36v5h24v-5" fill="none" stroke="#092e31" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="60" y="35" font-family="Arial,sans-serif" fill="#092e31" font-size="18" font-weight="bold">Download voor Windows</text>
-<rect x="282" y="15" width="46" height="28" rx="8" fill="#164744"/><text x="305" y="34" text-anchor="middle" font-family="Arial,sans-serif" fill="white" font-size="14">v1.2</text>
+<rect x="282" y="15" width="46" height="28" rx="8" fill="#164744"/><text x="305" y="34" text-anchor="middle" font-family="Arial,sans-serif" fill="white" font-size="12">v1.2.1</text>
 </svg>
