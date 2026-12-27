@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="300" viewBox="0 0 1120 300">
 <defs>
 <linearGradient id="bg"><stop stop-color="#0d131e"/><stop offset="1" stop-color="#183d44"/></linearGradient>
-<linearGradient id="steel"><stop stop-color="#84939d"/><stop offset=".18" stop-color="#f0f3f5"/><stop offset=".8" stop-color="#96a7b3"/><stop offset="1" stop-color="#eaeff3"/></linearGradient>
 <pattern id="dot" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#8adace" opacity=".22"/></pattern>
-<g id="hole"><circle r="5.6" fill="#0c121a" stroke="#dac18a" stroke-width="2.6"/></g>
-<g id="pins"><use href="#hole" y="0"/><use href="#hole" y="17"/><use href="#hole" y="34"/><use href="#hole" y="51"/><use href="#hole" y="68"/><use href="#hole" y="85"/><use href="#hole" y="102"/><use href="#hole" y="119"/><use href="#hole" y="136"/><use href="#hole" y="153"/><use href="#hole" y="170"/><use href="#hole" y="187"/><use href="#hole" y="204"/></g>
 </defs>
 <rect width="1120" height="300" rx="22" fill="url(#bg)"/>
 <path d="M715 0H1100Q1120 0 1120 20V280Q1120 300 1100 300H610Z" fill="url(#dot)"/>
@@ -15,17 +12,8 @@
 <text x="50" y="200" font-size="66" letter-spacing="-2.6" font-weight="bold" fill="#81ebd5">for Windows</text>
 <text x="54" y="253" font-size="21" fill="#cbdae4">Steam Input   ·   Xbox 360 XInput   ·   USB-C</text>
 </g>
-<g transform="translate(890 150) rotate(24)">
-<rect x="-53" y="-104" width="113" height="225" rx="9" fill="#060c15" opacity=".6"/>
-<rect x="-56" y="-112" width="112" height="224" rx="7" fill="#202632" stroke="#596474" stroke-width="2"/>
-<use href="#pins" x="-46" y="-102"/><use href="#pins" x="46" y="-102"/>
-<g fill="none" stroke="#465161" stroke-width="1.5"><path d="M-37 -72H-15L8 -49V4M-37 69H-20L0 49M37 -42H25V-13L-18 30V78M37 69H17L7 59M37 50V25L5 -7V-55"/></g>
-<rect x="-25" y="-120" width="50" height="43" rx="4" fill="url(#steel)"/>
-<rect x="-20" y="-118" width="40" height="5" rx="2" fill="#18202c"/>
-<g fill="#b9c5cc"><rect x="-18" y="-76" width="1.7" height="8"/><rect x="-15" y="-76" width="1.7" height="8"/><rect x="-12" y="-76" width="1.7" height="8"/><rect x="-9" y="-76" width="1.7" height="8"/><rect x="-6" y="-76" width="1.7" height="8"/><rect x="-3" y="-76" width="1.7" height="8"/><rect x="0" y="-76" width="1.7" height="8"/><rect x="3" y="-76" width="1.7" height="8"/><rect x="6" y="-76" width="1.7" height="8"/><rect x="9" y="-76" width="1.7" height="8"/><rect x="12" y="-76" width="1.7" height="8"/><rect x="15" y="-76" width="1.7" height="8"/></g>
-<rect x="-31" y="-65" width="19" height="14" rx="1" fill="#070e19"/><rect x="10" y="-65" width="22" height="14" fill="#070e19"/>
-<rect x="-30" y="-37" width="10" height="22" rx="2" fill="url(#steel)"/><rect x="20" y="-25" width="15" height="13" fill="#aebac1"/>
-<g transform="translate(0 29) rotate(45)"><rect x="-26" y="-26" width="52" height="52" rx="2" fill="#111720" stroke="#5a676b"/><circle cx="-20" cy="-20" r="2" fill="#a7b1b8"/><text y="3" text-anchor="middle" font-family="monospace" font-size="8" fill="#afbec7">nRF52840</text></g>
-<use href="#hole" x="-22" y="80"/><use href="#hole" x="-5" y="80"/><use href="#hole" x="12" y="80"/>
-<rect x="-16" y="98" width="45" height="10" fill="#d0d6df"/><rect x="-10" y="98" width="33" height="10" fill="#d84e38"/>
+<g transform="translate(890 150) rotate(23) scale(.377) translate(-364 -770)">
+<defs><clipPath id="board"><path d="M194 460L270 458 271 437 430 435 431 453 501 452 535 1091 418 1095 418 1101 317 1104 317 1098 195 1102Z"/></clipPath></defs>
+<path transform="translate(15 16)" fill="#040b16" opacity=".55" d="M194 460L270 458 271 437 430 435 431 453 501 452 535 1091 418 1095 418 1101 317 1104 317 1098 195 1102Z"/>
+<image href="front.webp" width="710" height="1536" clip-path="url(#board)"/>
 </g></svg>

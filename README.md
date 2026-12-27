@@ -1,4 +1,4 @@
-![Steam Controller for Windows — based on OpenPuck. Illustratie van de nRF52840 Pro Micro.](docs/hero.png)
+![Steam Controller for Windows — based on OpenPuck. Foto van de nRF52840 Pro Micro.](docs/hero.png)
 
 <p align="center">
   <a href="downloads/SteamController-Windows-Setup-1.1.exe?raw=true"><img src="docs/download.svg" width="342" alt="Download de Windows-installer 1.1 met firmware"></a>
@@ -44,6 +44,10 @@ Je kunt offline kiezen. Verbind in Steam-modus en klik op **Opslaan op puck** om
 </details>
 
 ## Behuizing
+
+![De slede, de opening en de halfopen behuizing met de nRF52840](docs/housing.jpg)
+
+[Foto’s van de onderdelen](docs/handleiding.md#behuizing)
 
 [OpenPuck Dongle Case · Slide-in Sled + Magnets op MakerWorld](https://makerworld.com/nl/models/3561024-openpuck-dongle-case-slide-in-sled-magnets?from=search#profileId-4075187) — open het printprofiel en controleer de afmetingen voor jouw bordje.
 

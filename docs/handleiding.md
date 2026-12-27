@@ -4,6 +4,10 @@
 
 ## Hardware
 
+![Voor- en achterkant van de nRF52840 Pro Micro](board.jpg)
+
+Op de achterkant van dit bordje staat **ProMicro NRF52840**. De opdruk alleen vertelt je niet welke bootloader is geïnstalleerd.
+
 Gebruik een **nRF52840 Pro Micro** met Adafruit UF2-bootloader, S140 en applicatiestart `0x26000`. De UF2 bevat alleen de applicatie. Controleer de borddocumentatie en `INFO_UF2.TXT` voordat je flasht. Gebruik dit bestand nooit op de originele Valve-dongle of de controller zelf.
 
 Je hebt ook een USB-datakabel, een Steam Controller met vier achterknoppen en Windows 10 of 11 met Edge of Chrome nodig.
@@ -36,3 +40,15 @@ Verbind in Steam-modus en klik op **Opslaan op puck**. Controleer de bevestiging
 - **Bureaublad** — beweeg de rechter trackpad en klik links. Scroll met de linker trackpad en druk voor een rechtsklik. Druk kort op ••• om Start te openen.
 - **Geen verbinding** — gebruik alle achterknoppen + **A**, wacht op USB-herkenning en klik opnieuw op **Verbinden**. Controleer kabel, browser en USB-toestemming. Sluit eventuele andere configurators.
 - **Terug naar een oudere versie** — herhaal de DFU-stappen met je bewaarde UF2. Controleer daarna alle knoptoewijzingen. Het verwijderen van de Windows-app verandert de firmware niet.
+
+## Behuizing
+
+[Open het printprofiel op MakerWorld](https://makerworld.com/nl/models/3561024-openpuck-dongle-case-slide-in-sled-magnets?from=search#profileId-4075187)
+
+![Links de losse slede en rechts de buitenkant van de OpenPuck-behuizing](parts.jpg)
+
+Links zie je de geleiders van de slede. Rechts zie je de buitenkant met het OpenPuck-logo.
+
+![Van links naar rechts de geleiders, de opening en het bordje in de slede](housing.jpg)
+
+Leg de printplaat met de componenten naar boven in de slede, zoals op de rechterfoto. Controleer of de USB-C-aansluiting bereikbaar blijft. Schuif de slede zonder kracht in de behuizing.
