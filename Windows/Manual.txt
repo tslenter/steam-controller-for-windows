@@ -1,98 +1,45 @@
-﻿Steam Controller for Windows 1.2.1   /   English   /   Firmware 1.2.1
-Manual.txt (English)    |    Handleiding.txt (Nederlands)
+﻿Steam Controller for Windows 1.3.1 · based on OpenPuck
 
-Setup and controls
+Hardware
 
-Select English or Nederlands in setup. English is the default. Use the menu at the
-top right of the wizard to switch at any time. The wizard remembers your choice on
-this PC when local browser storage is available.
+Use the Steam Controller with four rear buttons and a dedicated nRF52840 Pro Micro running an Adafruit UF2 bootloader with S140 and application start 0x26000. Check INFO_UF2.TXT and the board documentation. Use a USB data cable. Flash only the puck. Never copy this UF2 to a Valve receiver or to the controller. Windows 10/11 with Edge or Chrome is required. The optional tray app needs x64 Windows.
 
-HARDWARE
+Install and update
 
-The board in these photos is marked ProMicro NRF52840 on the back. That marking does
-not identify the bootloader.
+1. Run SteamController-Windows-Setup-1.3.1.exe. The installer is unsigned. English is selected by default. Choose Nederlands for Dutch. Installation leaves your puck unchanged.
+2. Exit Steam and other configurators. Connect one compatible puck. Check S140 6.1.1 / 6.1.2 and application start 0x26000 before updating.
+3. On Windows x64 with puck firmware 1.3 or later, choose Firmware → Flash latest firmware. Allow the local updater to open and confirm the update. It enters DFU, checks the USB port and new UF2 drive, and copies the firmware. Stay connected until the version is verified.
+   If 1.3.1 is installed, choose Flash latest firmware and confirm with Yes. A version match alone does not prove a rewrite.
 
-Use an nRF52840 Pro Micro with the Adafruit UF2 bootloader, S140 and application
-start address 0x26000. Check the board documentation and INFO_UF2.TXT before
-flashing. This UF2 contains only the application. Never flash it to a Valve receiver
-or to the controller itself.
+   Already in DFU? Choose Flash latest firmware again and check the drive letter. Keep the updater in front during the 3-second countdown. The DFU drive disappears on restart. If Explorer reports a missing drive, wait for the updater to check the puck on the same USB port.
 
-You also need a USB data cable, a Steam Controller with four rear buttons and a
-Windows 10 or 11 PC with Edge or Chrome. The wizard runs locally using WebUSB.
-Approve USB access when prompted.
+4. For a manual update, skip to step 5 if already in DFU. Otherwise choose Manual update → Enter DFU. On older firmware use Steam mode with Steam closed. Hold L4 + R4 + L5 + R5 and press A. For a new board follow the manufacturer’s reset procedure.
+5. Copy SteamController-Windows-1.3.1.uf2 once to the correct drive containing INFO_UF2.TXT. Never format that drive. Wait for it to disappear, then reconnect and check for version 1.3.1 on Dashboard.
 
-FIRMWARE
+Controllers
 
-On the start page, select Open firmware. This only opens the instructions. To enter
-DFU, connect in Steam mode, select Enter DFU and confirm.
+Pair up to four controllers. Xbox mode uses one at a time. Choose Controllers → Add controller via Steam. Switch to Steam mode, connect both devices via USB and open Steam → Settings → Controller → Add a Controller. Then unplug only the controller cable.
 
-Already running 1.2.1? Install wizard 1.2.1 and skip flashing. If changing firmware,
-keep your previous UF2, record your mappings and export your pairings with the
-previous configurator if possible. Upgrading from the previous Windows keyboard
-firmware preserves mappings. Older layouts without keyboard support receive the
-default rear buttons and ••• mapping, rumble and mode memory.
+Choose Remove next to the correct slot and confirm. The puck restarts. Reconnect to check the slot.
 
-1. Install version 1.2.1 and launch Steam Controller for Windows. Setup does not
-automatically flash the puck.
+Replacing a puck? Exit Steam. In Steam mode choose Controllers → Replacing your puck? Back up pairings from the old puck, connect only the replacement and restore the file. This replaces all four slots. Keep this unencrypted file private. Export settings separately in Settings.
 
-2. On a supported OpenPuck, close Steam and other configurators. Hold all four rear
-buttons and press A. Click Connect, select your puck and choose Firmware → Enter DFU.
+Controls
 
-3. If a USB drive containing INFO_UF2.TXT is already visible, skip the connection
-step. For a blank board, follow the manufacturer's bootloader instructions. Never
-format the drive.
+Hold all four rear buttons with A for Steam Input or X for Xbox 360 XInput. After pairing, Xbox mode works with Steam closed. L4/L5 press the left stick and R4/R5 press the right stick. The ••• button opens Start. Swipe the right pad to move the mouse and press to left-click. Swipe the left pad to scroll and press to right-click. Rumble, trackpad feedback and last mode memory default to on. The mode shortcuts remain reserved.
 
-4. Open Start → Steam Controller for Windows → Firmware. Copy
-SteamController-Windows-1.2.1.uf2 to that drive and wait for it to disappear.
+Under Buttons assign gamepad controls to the rear buttons and a keyboard key to •••. Choose Save to puck. View Connection Health opens diagnostics without switching modes.
 
-5. If necessary, return to Steam mode with all four rear buttons + A. Click Connect
-again and verify 1.2.1.
+Under Trackpads a lower divisor moves faster. Keep release below press. The original click thresholds are 3000/1700. Reconnect the controller after changing thresholds or feedback. Under Sticks & test release the sticks for drift measurement. Zero inner deadzone and 100% maximum and gain preserve the original response. Under Sticks & test rotate each stick once through 16 sectors. Delta is the spread of the measured outer radii. Confirm Xbox input separately in joy.cpl. Use low, high or combined rumble tests at a comfortable strength. The original rumble multiplier is 200%.
 
-PAIRING
+Connection Health
 
-Skip this step if wireless play already works. Otherwise close the wizard, connect
-both the controller and puck over USB in Steam mode and open Steam → Settings →
-Controller → Add a Controller. Follow the prompts and unplug only the controller
-cable.
+Move the sticks in Xbox mode after resetting counters. Both latency timers begin at decoded radio input. One ends just before USB submission and the other at transfer completion. Do not add them. They exclude controller scanning, radio transit, Windows processing and display. P95 and P99 use the last 128 completed reports, capped at 65535 µs per percentile sample. Mean and peak accumulate until reset. Jitter is a smoothed absolute difference between consecutive gaps. Missed responses include periods without a reply and do not prove packet loss. A radio gap of 300 ms indicates an interruption, not its root cause. Rates are aggregate. Detailed live input follows one slot. Only Xbox reports provide USB latency. Signal history retains 120 samples. Counters and diagnostics live in RAM. Only manual export creates a CSV. Settings and pairings persist.
 
-BUTTON MAPPING
+Power
 
-Close Steam. Open Buttons in the wizard. Assign an Xbox button or trigger to each
-rear button and one keyboard key to •••. Special keys depend on Windows and your
-keyboard layout. Fn is not a standalone standard HID key.
+USB Sleep requests shutdown after 10 seconds of continuous USB suspend by default. Change the delay in Settings. A powered USB port does not guarantee a suspend event. Wake depends on motherboard and Windows settings. Power on the controller manually if needed. Leave +8 dBm and 250 Hz for the baseline. Adaptive +4/+8 dBm is experimental. The optional Steam Battery tray app displays the first compatible puck. Right-click for modes, restart, power, rumble, warnings and startup. Double-click to open the suite. A dash means no confirmed reading. Remaining minutes are an estimate after a drop of three points over at least five minutes. Charge state comes from the radio report. USB cable presence is not independently measured.
 
-Edit offline, then connect in Steam mode and choose Save to puck. Wait for
-confirmation. Defaults restores the starting layout in the editor. Save again to
-apply it. Test rumble sends a short vibration command to the paired controller.
+Validation
 
-By default, L4 and L5 press the left stick, R4 and R5 press the right stick and •••
-sends the left Windows key. Rumble, trackpad feedback and mode memory are on by
-default. An upgrade preserves the previous trackpad feedback setting.
-
-TESTING AND RECOVERY
-
-- Xbox mode — Hold all four rear buttons and press X. The wizard disconnects. Press
-Win + R, enter joy.cpl and check the buttons in Properties.
-
-- Both trackpads support clicks by default. Swipe on the right to move the pointer
-and press to left-click. Swipe on the left to scroll and press to right-click. Test
-on the Windows desktop. Press ••• to open Start.
-
-- No connection — Hold all four rear buttons and press A, wait for USB recognition
-and click Connect again. Check the cable, browser and USB permissions. Close other
-configurators.
-
-- Rollback — Repeat the DFU steps with your previous UF2 and verify all mappings.
-Uninstalling the Windows app leaves the firmware on the puck.
-
-CASE
-
-Open the print profile on MakerWorld
-https://makerworld.com/nl/models/3561024-openpuck-dongle-case-slide-in-sled-magnets?from=search#profileId-4075187
-
-The left photo shows the guide rails. The right photo shows the outer shell with the
-OpenPuck logo.
-
-Place the board in the sled with the components facing up as shown on the right.
-Check that the USB-C port stays accessible. Slide the sled into the case without
-forcing it.
+Screenshots use simulated input. Version 1.3.1 has not yet been tested on a physical Windows PC with a puck.

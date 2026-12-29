@@ -1,24 +1,15 @@
-Steam Controller for Windows 1.2.1, gebaseerd op OpenPuck
-Onafhankelijke aanpassing van https://github.com/safijari/openpuck
-Revisie 2993cfd0a68ca0fa2f4236f0792fdbb92a2053bd met PC4-muisaanpassingen.
-Gewijzigd op 27 december 2026. Zie LICENSE (AGPL v3) en de bronbestanden.
-Deze versie biedt Steam en XInput, muis en scrollwiel via de trackpads,
-opslag van instellingen en een lokale tweetalige WebUSB-wizard met installer.
+Steam Controller for Windows 1.3.1 · AGPL v3
+tslenter/steam-controller-for-windows v1.2.1-r2 733dad37b39dc019e2971f76df98a365b975a906
+safijari/openpuck 2993cfd0a68ca0fa2f4236f0792fdbb92a2053bd
+Linux · Arduino CLI · Adafruit nRF52 1.7.0 · adafruit-nrfutil · Python 3 · GCC / MinGW-w64 x64 · NSIS 3
+Voer uit vanuit de projectmap. Gebruik Playwright met Chromium voor de wizardtest.
 
-Bouwen vanuit deze map met een Linux-shell, make, python3, arduino-cli,
-Adafruit nRF52 core 1.7.0 met toolchain en adafruit-nrfutil, NSIS 3.08.
-Behoud de versieheader of genereer die opnieuw met de eerste opdracht.
-OPK_BUILD_VERSION=1.2.1 sh gen_version.sh
-make uf2
-cp build/openpuck/OpenPuck.ino.uf2 downloads/SteamController-Windows-1.2.1.uf2
-(cd Windows && makensis Setup.nsi)
-Het Feather-doel levert de nRF52840 S140-geheugenindeling. De UF2 bevat
-alleen de applicatie. Zie Windows/Handleiding.txt.
-
-Lokale tests
-g++ -std=c++11 -IOpenPuck tests/xinput_pc/pad_mouse_test.cpp OpenPuck/xinput_pc_mouse.cpp -o padtest
-./padtest
-g++ -std=c++11 -IOpenPuck tests/xinput_pc/key_test.cpp -o keytest
-./keytest
 python3 tests/wizard.py
-De wizardtest gebruikt Playwright met Chromium en simuleert de puck.
+chmod +x gen_uf2.sh
+make uf2
+cp build/openpuck/OpenPuck.ino.uf2 downloads/SteamController-Windows-1.3.1.uf2
+bash tests/run.sh
+bash build-tray.sh
+bash build-update.sh
+makensis Windows/Setup.nsi
+(cd downloads && sha256sum *1.3.1.exe *1.3.1.uf2 > SHA256SUMS)

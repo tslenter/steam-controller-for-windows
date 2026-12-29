@@ -213,6 +213,7 @@ static void bbErase(void); // dump-time lazy erase (see bbTimerBody)
 
 static void bbFlashWord(uint32_t addr, uint32_t v)
 {
+ return;
 	NRF_NVMC->CONFIG = NVMC_CONFIG_WEN_Wen << NVMC_CONFIG_WEN_Pos;
 	__DMB();
 	*(volatile uint32_t *)addr = v;
@@ -275,7 +276,7 @@ extern "C" void bbTimerBody(void)
 	// Lazy erase: the page still holds the PREVIOUS hang's (already-reported) record -- boot no longer
 	// erases it, so its CDC banner stays re-printable on any later debug boot. An in-ISR page erase is
 	// ~85ms of CPU stall, irrelevant here: the system is already dead and the WDT reset is ~2s away.
-	bbErase();
+	(void)0;
 	// Record v2, written in TWO PHASES: phase 1 (PCs + vitals) commits BEFORE any USBD register is
 	// touched -- if the USBD peripheral has wedged the AHB matrix, reading its registers could bus-stall
 	// this ISR forever (the WDT still resets: its reset path is hardware, not CPU). A record with phase 1
@@ -392,7 +393,7 @@ static void bbBootReport(bool isHang)
 		// keep a half-written phase-1 record (magic present handled below); anything else non-blank
 		// without magic is garbage
 		if (!blank)
-			bbErase();
+			(void)0;
 		return;
 	}
 	{
@@ -503,7 +504,7 @@ void faultDiagBoot()
 
 	// Flash black box: report + consume last hang's pre-watchdog dump (fills hangPC/stage on boards whose
 	// bootloader wiped the .noinit/GPREGRET2 evidence above).
-	bbBootReport(isHang);
+	// No persistent crash logs.
 
 	// Flight recorder: if the pre-reset trail survived (.noinit), snapshot it into ordinary RAM so the live
 	// session can start a fresh ring while the console can still re-dump the old trail ("FR"). On a hang, dump

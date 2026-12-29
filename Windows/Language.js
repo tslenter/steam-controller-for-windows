@@ -1,7 +1,7 @@
 'use strict';
-let lang = location.hash === '#nl' ? 'nl' : 'en';
+let lang = location.hash.endsWith('nl') ? 'nl' : 'en';
 try {
- const pref=localStorage.getItem('scw.language');
+ const pref=localStorage.getItem('scw.131.language');
  if(pref==='en'||pref==='nl')lang=pref;
 } catch {}
 function tr(en,nl){return lang==='nl'?nl:en}

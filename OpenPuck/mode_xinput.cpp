@@ -1,3 +1,4 @@
+#include "studio.h"
 // One wired Xbox 360 pad, independent of RF controller joins and departures.
 #include "mode_xinput.h"
 #include "xinput_pc_mouse.h"
@@ -56,6 +57,20 @@ struct XiState {
 };
 
 static XiState g_xi;
+static bool freshReport,activeTransfer;
+static uint16_t latched,dispatched;
+
+static void tuneStick(int16_t&x,int16_t&y,int i){
+ if(!sc[21+i]&&sc[23+i]==100&&sc[25+i]==100&&sc[31+i*2]==128&&sc[32+i*2]==128)return;
+ float a=x-(sc[31+i*2]-128)*32,b=y-(sc[32+i*2]-128)*32;
+ float r=sqrtf(a*a+b*b),lo=327.67f*sc[21+i],hi=327.67f*sc[23+i];
+ float scale=r>lo?fminf(1,(r-lo)/(hi-lo))*327.67f*sc[25+i]/r:0;
+ x=fmaxf(-32767,fminf(32767,a*scale));y=fmaxf(-32767,fminf(32767,b*scale));
+}
+static uint8_t tuneTrigger(int v,int i){
+ int a=sc[27+i]*255/100,b=sc[29+i]*255/100;
+ return v<=a?0:v>=b?255:(v-a)*255/(b-a);
+}
 static volatile uint32_t g_xiGeneration;
 // Reset callbacks must stop the old RF destination later, never a replacement.
 static volatile uint8_t g_stopBonds;
@@ -65,7 +80,7 @@ static Adafruit_USBD_HID g_mouse;
 static WindowsKey key;
 static const uint8_t MOUSE_DESC[] = {
  TUD_HID_REPORT_DESC_MOUSE(HID_REPORT_ID(1)),
- TUD_HID_REPORT_DESC_KEYBOARD(HID_REPORT_ID(2))
+ TUD_HID_REPORT_DESC_KEYBOARD(HID_REPORT_ID(2)),SC_COLLECTION
 };
 static XinputPc::PadMouse g_padMouse;
 static uint32_t g_mouseGeneration;
@@ -98,15 +113,14 @@ static void mouseDrain()
 	if (g_mouseStarted && tud_mounted() && !tud_suspended() &&
 	    g_mouse.ready()) {
         if(key.pending()){
-            uint8_t data[8];
-            key.report(data);
-            if(g_mouse.sendReport(2,data,sizeof data))key.sent=key.wanted;
+            uint8_t bytes[8];key.report(bytes);
+            if(g_mouse.sendReport(2,bytes,8))key.sent=key.wanted;
             return;
         }
         if(!g_padMouse.pending())return;
-		auto report = g_padMouse.peek();
-		if (g_mouse.sendReport(1, &report, sizeof report))
-			g_padMouse.sent(report);
+        auto raw=g_padMouse.peek();
+        if(g_mouse.sendReport(1,&raw,sizeof raw))g_padMouse.sent(raw);
+
 	}
 }
 
@@ -123,7 +137,7 @@ static void xiClear(void)
 	__disable_irq();
 	if (g_xi.inUse && g_xi.bond >= 0)
 		g_stopBonds |= 1u << g_xi.bond;
-	g_xiGeneration++;
+	latched=dispatched=0;scCancel();activeTransfer=false;g_xiGeneration++;
 	memset(&g_xi, 0, sizeof g_xi);
 	g_xi.bond = g_xi.rumbleBond = -1;
 	xiNeutral(g_xi.latest);
@@ -233,8 +247,9 @@ static bool xi_xfer(uint8_t rhport, uint8_t ep, xfer_result_t result,
 	if (!g_xi.inUse || rhport != g_xi.rhport)
 		return false;
 	if (ep == 0x81) {
-		if (result != XFER_RESULT_SUCCESS)
-			g_xi.neutralPending = true;
+		scDone(result==XFER_RESULT_SUCCESS);activeTransfer=false;
+  if(result!=XFER_RESULT_SUCCESS){latched|=dispatched;g_xi.txPending=true;}
+  dispatched=0;
 		return true;
 	}
 	if (ep != 0x02)
@@ -325,8 +340,9 @@ static void xinputSend(uint8_t slot, uint32_t generation, uint16_t buttons,
 	uint32_t pm = __get_PRIMASK();
 	__disable_irq();
 	if (g_xiGeneration == generation && g_xi.bond == slot) {
-		memcpy(g_xi.latest, report, sizeof report);
-		g_xi.txPending = true;
+		if(g_xi.txPending)latched|=(uint16_t)g_xi.latest[2]|(uint16_t)g_xi.latest[3]<<8;
+  memcpy(g_xi.latest,report,sizeof report);
+		scQueue(freshReport);g_xi.txPending = true;
 	}
 	__set_PRIMASK(pm);
 }
@@ -349,7 +365,7 @@ static void xiTxDrain(void)
 		}
 	}
 	if (generation != g_xiGeneration || !g_xi.inUse ||
-	    (!g_xi.txPending && !g_xi.neutralPending) ||
+	    activeTransfer || (!g_xi.txPending && !g_xi.neutralPending) ||
 	    usbd_edpt_busy(rhport, 0x81) || !usbd_edpt_claim(rhport, 0x81))
 		return;
 	uint32_t pm = __get_PRIMASK();
@@ -365,14 +381,18 @@ static void xiTxDrain(void)
 		g_xi.neutralPending = false;
 	} else {
 		memcpy(g_xi.inBuf, g_xi.latest, sizeof g_xi.latest);
-		g_xi.txPending = false;
-	}
+		uint16_t raw=g_xi.inBuf[2]|(g_xi.inBuf[3]<<8);
+  dispatched=latched;latched=0;g_xi.inBuf[2]|=(uint8_t)dispatched;g_xi.inBuf[3]|=dispatched>>8;
+  g_xi.txPending=(dispatched&~raw)!=0;
+ }
+ activeTransfer=true;scSubmit(neutral);
 	__set_PRIMASK(pm);
 	if (!usbd_edpt_xfer(rhport, 0x81, g_xi.inBuf, 20)) {
 		pm = __get_PRIMASK();
 		__disable_irq();
 		if (generation == g_xiGeneration) {
-			if (neutral)
+			latched|=dispatched;dispatched=0;activeTransfer=false;scDone(false);
+   if (neutral)
 				g_xi.neutralPending = true;
 			else
 				g_xi.txPending = true;
@@ -495,7 +515,7 @@ static void rfXboxGamepad(uint8_t slot, uint32_t generation, const uint8_t *r,
 	}
 	int16_t lx = (int16_t)s16off(r, 8), ly = (int16_t)s16off(r, 10),
 		rx = (int16_t)s16off(r, 12), ry = (int16_t)s16off(r, 14);
-	xinputSend(slot, generation, btn, lt, rt, lx, ly, rx, ry);
+	tuneStick(lx,ly,0);tuneStick(rx,ry,1);xinputSend(slot,generation,btn,tuneTrigger(lt,0),tuneTrigger(rt,1),lx,ly,rx,ry);
 }
 
 static bool xiBondAlive(int slot, unsigned long now)
@@ -516,7 +536,7 @@ static void xiDisconnect(unsigned long now)
 		g_xi.rumbleLow = g_xi.rumbleHigh = 0;
 		g_xi.rumbleMs = 0;
 		g_xi.rumblePending = false;
-		g_xi.txPending = false;
+		latched=dispatched=0;scCancel();g_xi.txPending = false;
 		g_xi.neutralPending = true;
 		xiNeutral(g_xi.latest);
 	}
@@ -527,7 +547,7 @@ void XboxController::usbIdentity()
 {
 	USBDevice.setID(XinputPc::VID, XinputPc::PID);
 	USBDevice.setVersion(0x0200);
-	USBDevice.setDeviceVersion(0x0121);
+	USBDevice.setDeviceVersion(0x0131);
 	USBDevice.setManufacturerDescriptor("OpenPuck");
 	USBDevice.setProductDescriptor("Steam Controller for Windows");
 	tusb_desc_device_t *device =
@@ -546,7 +566,7 @@ void XboxController::begin()
 	g_mouse.setStringDescriptor("Trackpads + Keyboard");
 	g_mouse.setReportDescriptor(MOUSE_DESC, sizeof MOUSE_DESC);
 	g_mouse.setPollInterval(1);
-	g_mouseStarted = g_mouse.begin();
+	scBind(g_mouse);g_mouseStarted = g_mouse.begin();
 	usbTxRegisterDrain(mouseDrain);
 }
 
@@ -573,20 +593,21 @@ void XboxController::onReport45(int slot, const uint8_t *rep, bool fresh,
 	bool selected = g_xi.bond == slot;
 	uint32_t generation = g_xiGeneration;
 	__set_PRIMASK(pm);
-	if (selected)
+	freshReport=fresh&&now-g_connReplyMs[slot]<300u;
+ if (selected)
 		rfXboxGamepad((uint8_t)slot, generation, rep, bodyTlen);
 	mouseSync();
 	if (selected && fresh && generation == g_mouseGeneration &&
 	    slot == g_mouseBond && tud_mounted() && !tud_suspended()) {
 		uint32_t b = btnsOf(rep);
-        key.update((b & TB_QAM)!=0,g_qamMap);
+        key.update((b&TB_QAM)!=0,g_qamMap);
 		int offset = rep[0] == OPK_TRITON_REPORT_STATE_TIMESTAMP ? 2 :
 									   0;
 		auto pressure = XinputPc::readPressure(rep, bodyTlen);
 		g_padMouse.update(b & TB_RPADT, s16off(rep, 22 + offset),
 				  s16off(rep, 24 + offset), b & TB_LPADT,
 				  s16off(rep, 18 + offset), b & TB_RPADC,
-				  b & TB_LPADC, g_mDiv, pressure.right,
+				  b & TB_LPADC, sc[13], pressure.right,
 				  pressure.left,
 				  (b & (TB_VIEW | TB_MENU | TB_A)) ==
 					  (TB_VIEW | TB_MENU | TB_A));
@@ -636,11 +657,11 @@ void XboxController::task()
 			2,
 			0,
 			SETTING_LEFT_TRACKPAD_CLICK_PRESSURE,
-			(uint8_t)XinputPc::LEFT_PRESS_ON,
-			(uint8_t)(XinputPc::LEFT_PRESS_ON >> 8),
+			(uint8_t)(sc[17]*100u),
+			(uint8_t)((sc[17]*100u) >> 8),
 			SETTING_RIGHT_TRACKPAD_CLICK_PRESSURE,
-			(uint8_t)XinputPc::RIGHT_PRESS_ON,
-			(uint8_t)(XinputPc::RIGHT_PRESS_ON >> 8)
+			(uint8_t)(sc[19]*100u),
+			(uint8_t)((sc[19]*100u) >> 8)
 		};
 		if (relayEnqueue(IBEX_CMD_SET_SETTINGS_VALUES, settings,
 				 sizeof settings, false,

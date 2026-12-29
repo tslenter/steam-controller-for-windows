@@ -1,21 +1,11 @@
-# Steam Controller for Windows 1.2.1
+# Steam Controller for Windows 1.3.1
 
-**English** · [Nederlands](#nederlands)
+English opens by default. Choose Dutch in the language menu. The installer includes the offline suite, firmware and optional x64 battery app. On Windows x64 with puck firmware 1.3, close Steam and choose **Firmware → Flash latest firmware**. Manual DFU is also available. Check the [hardware requirements](docs/manual.md) first.
 
-Setup no longer offers to launch the wizard at Windows sign-in. The start page now explains Steam mode and DFU. The Firmware page puts the instructions above a short Enter DFU button.
-
-Install the Windows wizard for offline setup in English or Dutch. English is the default. Change language at the top right, even while editing a layout. Your USB connection and pending changes stay in place.
-
-Includes firmware **1.2.1**. If it is already installed on your puck, skip flashing. Both trackpads and their click actions are enabled by default in Xbox mode.
-
-[Manual](docs/manual.md) · [Checksums](downloads/SHA256SUMS)
+The dashboard separates mode changes from diagnostics. Manage four controller slots, back up pairings when replacing your puck and test sticks during calibration. Rear buttons map to gamepad controls. The ••• key and both trackpad clicks remain available.
 
 ## Nederlands
 
-De optie om de wizard bij Windows-aanmelding te starten is verwijderd. De startpagina legt nu Steam-modus en DFU uit. Op de firmwarepagina staat de uitleg boven de knop DFU starten.
+De suite start in het Engels. Kies Nederlands in het taalmenu. De installer bevat de offline suite, firmware en optionele x64-batterijapp. Sluit Steam af en kies op Windows x64 met puckfirmware 1.3 **Firmware → Nieuwste firmware flashen**. Handmatig bijwerken kan ook. Lees eerst de [hardwarevereisten](docs/handleiding.md).
 
-Installeer de Windows-wizard voor offline gebruik in het Engels of Nederlands. Engels is de standaardtaal. Wissel rechtsboven van taal, ook tijdens het bewerken van je indeling. Je USB-verbinding en openstaande wijzigingen blijven behouden.
-
-Firmware **1.2.1** is inbegrepen. Staat die al op je puck, dan hoef je niet opnieuw te flashen. Beide trackpads werken in Xbox-modus standaard met klik.
-
-[Handleiding](docs/handleiding.md) · [Controlesommen](downloads/SHA256SUMS)
+Het dashboard scheidt moduswissels en verbindingsmetingen. Beheer vier controllers, maak bij vervanging een back-up en test de sticks tijdens het kalibreren. De achterknoppen bedienen gamepadfuncties. De •••-toets en beide trackpadklikken blijven beschikbaar.

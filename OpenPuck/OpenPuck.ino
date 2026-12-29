@@ -1,3 +1,4 @@
+#include "studio.h"
 // OpenPuck.ino -- Steam Controller 2 ("Triton") puck reimplementation for an nRF52840.
 //
 // This firmware impersonates the Valve puck over USB, maintains puck-style bond slots, speaks the
@@ -146,7 +147,7 @@ void setup()
 	// then persist normally (tracked by a git-hash tag so it does NOT wipe every boot). See config.h / config.cpp.
 	factoryResetOnce(OPK_GIT_HASH);
 #endif
-	loadCfg();
+	loadCfg();scLoad();
 	rfApplyStartupLastGoodChannel();
 	loadBonds();
 	// Default desktop fallback within Steam mode.
@@ -250,7 +251,7 @@ void setup()
 	Serial.begin(115200);
 	for (int i = 0; i < 300 && !USBDevice.mounted(); i++)
 		delay(10); // wait up to 3s for USB mount, but NEVER hang
-	if (USBDevice.suspended()) {
+	if (!sc[50] && USBDevice.suspended()) {
 		USBDevice.remoteWakeup();
 		ledWakePulse();
 	} // wake host if bus was sleeping when we (re-)attached
@@ -320,7 +321,7 @@ void loop()
 {
 	// feed the watchdog; if we ever stop, the ~8s WDT auto-resets us
 	NRF_WDT->RR[0] = WDT_RR_RR_Reload;
-	faultDiagBeat(); // loop heartbeat -- the SOF blob reports ms-since-beat so a wedge is visible live
+	scTask();faultDiagBeat(); // loop heartbeat -- the SOF blob reports ms-since-beat so a wedge is visible live
 	faultDiagStackTick(); // per-task stack headroom (self-gated ~1Hz) -- usbd-overflow hypothesis check
 	faultDiagFlightTick(); // flight recorder: refresh vitals + heartbeat crumb + live CDC vitals line
 	hapticStabTask(); // stability-test keepalive buzz (no-op unless armed via WebUSB)
@@ -365,8 +366,11 @@ void loop()
 		acc[4] += (uint32_t)(micros() - t);
 	}
 	t = micros();
-	faultDiagSetStage(5);
-	hapticTask();
+	// Service host input before lower-priority haptics and LED work.
+ faultDiagSetStage(8);
+ usbTxPump();
+ faultDiagSetStage(5);
+ hapticTask();
 	acc[5] += (uint32_t)(micros() - t);
 	t = micros();
 	faultDiagSetStage(6);
@@ -377,8 +381,7 @@ void loop()
 #endif
 	faultDiagSetStage(7);
 	usbMountTask(); // dynamic mount/unmount of connected controllers (no-op unless enabled)
-	faultDiagSetStage(8);
-	usbTxPump(); // drain queued device->host reports HERE, in loop -- never off-loop (jitters the RF poll)
+	
 	puckCmdLogDrain(); // print captured USB feature commands (diagnostic; no-op unless g_cmdCapture)
 	loops++;
 	if (millis() - secMs >= 1000) {
@@ -413,8 +416,11 @@ void loop()
 		faultDiagSetStage(4);
 		rfLinkTask();
 	}
-	faultDiagSetStage(5);
-	hapticTask();
+	// Service host input before lower-priority haptics and LED work.
+ faultDiagSetStage(8);
+ usbTxPump();
+ faultDiagSetStage(5);
+ hapticTask();
 	faultDiagSetStage(6);
 	ledTask();
 #if OPK_PWR_SWITCH
@@ -422,8 +428,7 @@ void loop()
 #endif
 	faultDiagSetStage(7);
 	usbMountTask(); // dynamic mount/unmount of connected controllers (no-op unless enabled)
-	faultDiagSetStage(8);
-	usbTxPump(); // drain queued device->host reports HERE, in loop -- never off-loop (jitters the RF poll)
+	
 	puckCmdLogDrain(); // print captured USB feature commands (diagnostic; no-op unless g_cmdCapture)
 #endif
 }

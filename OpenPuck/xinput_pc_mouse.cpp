@@ -1,3 +1,9 @@
+#include <stdint.h>
+#ifdef ARDUINO
+#include "studio.h"
+#else
+static uint8_t sc[56]={0,0,0,0,0,0,0,0,0,0,0,0,0,64,64,16,0,30,17,30,17};
+#endif
 #include "xinput_pc_mouse.h"
 
 namespace XinputPc
@@ -68,18 +74,26 @@ void PadMouse::update(bool rightTouch, int16_t rx, int16_t ry, bool leftTouch,
 	if (divisor < 4)
 		divisor = 64;
 	if (rightTouch && rt) {
-		accumulate((int32_t)rx - px, divisor, remX, dx);
-		accumulate(py - (int32_t)ry, divisor, remY, dy);
+		int32_t x=rx-px,y=py-ry;
+  if(sc[48]&&(x>1800||x< -1800||y>1800||y< -1800)){x=x*3/2;y=y*3/2;}
+  if(sc[49]){x=(smoothX+x)/2;y=(smoothY+y)/2;smoothX=x;smoothY=y;}
+  if(sc[47]&&!(buttons&1)&&(rightClick||rightPressure>=100*sc[19])){x=y=0;remX=remY=0;}
+  accumulate(x,divisor,remX,dx);
+#ifdef ARDUINO
+  accumulate(y,sc[14],remY,dy);
+#else
+  accumulate(y,divisor,remY,dy);
+#endif
 	} else {
-		remX = remY = 0;
+		smoothX=smoothY=remX = remY = 0;
 	}
 	// Do not reject pressures above half scale: the report is unsigned.
 	// Keep native digital click as a fallback, but do not let an old
 	// native bit block release of a pressure-driven click.
 	bool wasPressureDown = leftPressureDown;
 	leftPressureDown = (leftTouch || leftClick) &&
-			   leftPressure >= (wasPressureDown ? LEFT_PRESS_OFF :
-							      LEFT_PRESS_ON);
+			   leftPressure >= (wasPressureDown ? 100*sc[18] :
+							      100*sc[17]);
 	if (leftPressureDown || wasPressureDown)
 		leftNativeDown = false;
 	else if (leftClick && !leftNativePrevious)
@@ -95,7 +109,7 @@ void PadMouse::update(bool rightTouch, int16_t rx, int16_t ry, bool leftTouch,
 		remWheel = wheel = 0;
 	} else if (leftTouch && lt) {
 		// Rising Y scrolls up; a full pad swipe is 16 wheel ticks.
-		accumulate((int32_t)ly - pl, 4096, remWheel, wheel);
+		accumulate(((int32_t)ly - pl)*(sc[16]?-1:1), 65536/sc[15], remWheel, wheel);
 	} else {
 		remWheel = 0;
 	}
@@ -105,7 +119,7 @@ void PadMouse::update(bool rightTouch, int16_t rx, int16_t ry, bool leftTouch,
 	rt = rightTouch;
 	lt = leftTouch;
 	rightPressed = pressureClick(rightTouch, rightPressure, rightPressed,
-				     RIGHT_PRESS_ON, RIGHT_PRESS_OFF);
+				     100*sc[19], 100*sc[20]);
 	setButtons(((rightClick || rightPressed) ? 1 : 0) |
 		   (rightMouse ? 2 : 0));
 }

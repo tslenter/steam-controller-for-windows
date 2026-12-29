@@ -1,3 +1,4 @@
+#include "studio.h"
 #include "rf_link.h"
 #include "rf_journal_layout.h"
 #include "radio.h"
@@ -1395,6 +1396,7 @@ static bool rfChannelJournalProgramWord(uintptr_t address, uint32_t value,
 
 static bool rfChannelJournalErasePage(uint8_t page)
 {
+ return false;
 	rfChannelJournalCheckSoftDevice();
 	if (g_channelJournalSoftDeviceEnabled ||
 	    page >= RF_CHANNEL_JOURNAL_PAGE_COUNT)
@@ -1500,6 +1502,7 @@ static void rfChannelJournalBuildRecord(RfChannelJournalRecord *rec)
 
 static bool rfChannelJournalStartWrite()
 {
+ return false; // RAM-only diagnostics
 	if (g_channelJournalJobActive || g_channelJournalFreeSlot < 0)
 		return false;
 	rfChannelJournalBuildRecord(&g_channelJournalJob);
@@ -3543,7 +3546,7 @@ uint8_t rfConnTx(uint8_t ch, uint8_t s1, const uint8_t *payload, uint8_t plen,
 									    [g_curSlot])
 									steamDownMs[g_curSlot] =
 										millis();
-								if (!steamNow &&
+								if (!sc[50] && !steamNow &&
 								    steamWasDown
 									    [g_curSlot] &&
 								    millis() - steamDownMs[g_curSlot] <
@@ -3756,9 +3759,9 @@ uint8_t rfConnTx(uint8_t ch, uint8_t s1, const uint8_t *payload, uint8_t plen,
 						// Hand the report to the active controller. STREAM modes ignore it (they emit from task() reading
 						// g_in); PUSH modes (Xbox, puck/lizard) build + send their host report here.
 						if (g_active)
-							g_active->onReport45(
+							{ if(fresh)scInput(g_curSlot,rep,tlen);g_active->onReport45(
 								g_curSlot, rep,
-								fresh, tlen);
+								fresh, tlen);}
 						lastRep = rep;
 						lastTlen = tlen;
 						if (fresh)
@@ -4267,7 +4270,7 @@ void rfLinkTask()
 		// remote wakeup on new RF controller connection (any slot)
 		static bool wasRfConn = false;
 		bool nowRfConn = anySlotLinkUp();
-		if (nowRfConn && !wasRfConn && USBDevice.suspended()) {
+		if (!sc[50] && nowRfConn && !wasRfConn && USBDevice.suspended()) {
 			USBDevice.remoteWakeup();
 			ledWakePulse();
 			// post-resume nudge (host needs real input to actually wake)

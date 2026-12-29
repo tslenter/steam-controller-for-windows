@@ -1,62 +1,45 @@
-[English](manual.md) · **Nederlands** · [Startpagina](../README.nl.md) · [Download voor Windows](../downloads/SteamController-Windows-Setup-1.2.1.exe?raw=true)
-
-# Installeren en spelen
-
-Kies **English** of **Nederlands** tijdens de installatie. Engels is de standaardtaal. Via het menu rechtsboven kun je altijd wisselen. De wizard onthoudt je keuze als lokale browseropslag beschikbaar is. De wizard werkt offline met WebUSB. Geef USB-toestemming als daarom wordt gevraagd.
+# Steam Controller for Windows 1.3.1 · gebaseerd op OpenPuck
 
 ## Hardware
 
-![Voor- en achterkant van de nRF52840 Pro Micro](board.jpg)
+Gebruik de Steam Controller met vier achterknoppen en een eigen nRF52840 Pro Micro met Adafruit UF2-bootloader, S140 en applicatiestart 0x26000. Controleer INFO_UF2.TXT en de documentatie van de printplaat. Gebruik een USB-datakabel. Flash alleen de puck. Plaats de UF2 nooit op de controller of een Valve-ontvanger. Gebruik Windows 10/11 met Edge of Chrome. De optionele taakbalkapp vereist x64 Windows.
 
-Op de achterkant van dit bordje staat **ProMicro NRF52840**. De opdruk alleen vertelt je niet welke bootloader is geïnstalleerd.
+## Installeren en bijwerken
 
-Gebruik een **nRF52840 Pro Micro** met Adafruit UF2-bootloader, S140 en applicatiestart `0x26000`. De UF2 bevat alleen de applicatie. Controleer de borddocumentatie en `INFO_UF2.TXT` voordat je flasht. Gebruik dit bestand nooit op de originele Valve-dongle of de controller zelf.
+1. Start SteamController-Windows-Setup-1.3.1.exe. De installer is niet ondertekend. Engels is standaard. Kies Nederlands in het taalmenu. Installeren wijzigt de puck nog niet.
+2. Sluit Steam en andere configurators. Sluit één geschikte puck aan. Controleer S140 6.1.1 / 6.1.2 en applicatiestart 0x26000 voordat je begint.
+3. Windows x64 met puckfirmware vanaf 1.3? Kies Firmware → Nieuwste firmware flashen. Geef toestemming om de lokale updater te openen en bevestig de update. De updater start DFU, controleert de USB-poort en het nieuwe UF2-station en kopieert de firmware. Laat de puck aangesloten tot de versie is gecontroleerd.
+   Staat 1.3.1 al op de puck? Kies Nieuwste firmware flashen en bevestig met Ja. Alleen het versienummer bewijst niet dat de firmware opnieuw is geschreven.
 
-Je hebt ook een USB-datakabel, een Steam Controller met vier achterknoppen en Windows 10 of 11 met Edge of Chrome nodig.
+   Al in DFU? Kies opnieuw Nieuwste firmware flashen en controleer de stationsletter. Houd de updater op de voorgrond tijdens het aftellen van 3 seconden. Het DFU-station verdwijnt bij de herstart. Meldt Verkenner dat het station ontbreekt, wacht dan tot de updater de puck op dezelfde USB-poort heeft gecontroleerd.
 
-## Firmware
+4. Handmatig bijwerken kan altijd. Staat de puck al in DFU, ga dan direct naar stap 5. Kies anders Start DFU. Bij oudere firmware gebruik je Steam-modus met Steam afgesloten. Houd L4 + R4 + L5 + R5 vast en druk op A. Gebruik voor een nieuwe print de resetprocedure van de fabrikant.
+5. Kopieer SteamController-Windows-1.3.1.uf2 één keer naar het juiste station met INFO_UF2.TXT. Formatteer het nooit. Wacht tot het verdwijnt. Verbind opnieuw en controleer versie 1.3.1 op het dashboard.
 
-Kies op de startpagina **Naar firmware** om de uitleg te openen. Verbind in Steam-modus, kies **DFU starten** en bevestig.
+## Controllers
 
-**Staat 1.2.1 al op de puck?** Installeer alleen wizard 1.2.1 en sla het flashen over.
+Koppel tot vier controllers. Xbox-modus gebruikt één controller tegelijk. Kies Controllers → Controller toevoegen via Steam. Zet de puck in Steam-modus, sluit controller en puck via USB aan en open Steam → Instellingen → Controller → Controller toevoegen. Haal daarna alleen de controllerkabel los.
 
-**Bij een upgrade** bewaar je eerst de vorige UF2. Noteer je knopinstellingen en exporteer zo mogelijk je koppelingen via de oude configurator. Bij een upgrade vanaf de vorige Windows-firmware met toetsenbordondersteuning blijven de instellingen behouden. Oudere indelingen zonder toetsenbordondersteuning krijgen de standaardinstellingen voor de achterknoppen, •••, rumble en modusgeheugen.
+Kies Verwijderen naast het juiste slot en bevestig. De puck start opnieuw op. Verbind opnieuw om het slot te controleren.
 
-1. Installeer versie 1.2.1. Open **Steam Controller for Windows**. De installer flasht niets automatisch.
-2. Zit er al ondersteunde OpenPuck-firmware op? Sluit Steam en andere configurators. Houd alle vier de achterknoppen vast en druk op **A**. Klik op **Verbinden**, kies je puck en open **Firmware → DFU starten**.
-3. Zie je al een USB-station met `INFO_UF2.TXT`? Sla de verbindingsstap over. Gebruik bij een nieuw bord anders de bootloaderinstructies van de fabrikant. Formatteer het station nooit.
-4. Open **Start → Steam Controller for Windows → Firmware**. Kopieer alleen [SteamController-Windows-1.2.1.uf2](../downloads/SteamController-Windows-1.2.1.uf2?raw=true) naar het UF2-station. Wacht tot het verdwijnt.
-5. Keer zo nodig met alle achterknoppen + **A** terug naar Steam-modus. Klik opnieuw op **Verbinden** en controleer of je `1.2.1` ziet.
+Vervang je de puck? Sluit Steam af. Kies in Steam-modus Controllers → Je puck vervangen? Maak een back-up op de oude puck, sluit alleen de nieuwe aan en zet de back-up terug. Hiermee vervang je alle vier slots. Bewaar dit onversleutelde bestand privé. Instellingen exporteer je apart via Instellingen.
 
-## Koppelen
+## Bediening
 
-Als de controller al draadloos werkt, kun je deze stap overslaan. Sluit anders de wizard, sluit puck en controller via USB aan in Steam-modus en kies in Steam **Instellingen → Controller → Controller toevoegen**. Volg de aanwijzingen en verwijder daarna alleen de kabel van de controller.
+Gebruik alle vier de achterknoppen met A voor Steam Input of X voor Xbox 360 XInput. Na het koppelen kan Steam in Xbox-modus gesloten blijven. L4/L5 drukken de linkerstick in en R4/R5 de rechterstick. De •••-knop opent Start. Rechts beweeg je de muis en druk je voor linksklik. Links scroll je en druk je voor rechtsklik. Trilling, trackpadfeedback en modusgeheugen staan standaard aan. De moduscombinaties blijven gereserveerd.
 
-## Knoppen wijzigen
+Bij Knoppen kies je gamepadknoppen voor de achterknoppen en een toetsenbordtoets voor •••. Kies Opslaan op puck. Verbinding toont alleen metingen. De modus blijft gelijk.
 
-Sluit Steam. Kies in de wizard **Knoppen**. De vier achterknoppen kunnen elk een Xbox-knop of trigger bedienen. Kies bij ••• één toetsenbordtoets. Speciale toetsen hangen af van de Windows-indeling. Fn is geen losse standaard HID-toets.
+Bij Trackpads verhoogt een lagere deler de snelheid. Houd de loslaatdruk lager dan de klikdruk. De oorspronkelijke waarden zijn 3000/1700. Verbind de controller opnieuw na een wijziging in klikdruk of feedback. Laat de sticks bij Sticks & test los voor de driftmeting. De oorspronkelijke respons gebruikt 0% deadzone en 100% maximum en versterking. Draai bij Sticks & test beide sticks langs alle 16 sectoren. Delta toont het verschil tussen de grootste en kleinste gemeten buitenstraal. Controleer Xbox-invoer ook via joy.cpl. Test lage en hoge frequentie of beide tegelijk op een prettige sterkte. De oorspronkelijke trilversterking is 200%.
 
-![Knoppen kiezen in de wizard](configurator-nl.png)
+## Verbinding
 
-Verbind in Steam-modus en klik op **Opslaan op puck**. Controleer de bevestiging. Met **Standaard** laad je de beginwaarden. Sla daarna opnieuw op. **Test trilling** stuurt een korte test naar de gekoppelde controller.
+Wis de tellers en beweeg in Xbox-modus de sticks. Beide tijden starten bij gedecodeerde radio-invoer. De ene eindigt vlak voor USB-aanbod en de andere bij de bevestiging van de USB-overdracht. Tel de tijden niet op. Controle van knoppen in de controller, radiotransport, Windows en scherm vallen erbuiten. P95 en P99 gebruiken de laatste 128 voltooide rapporten met maximaal 65535 µs per percentielmeting. Gemiddelde en piek lopen door tot een reset. Jitter is het afgevlakte absolute verschil tussen opeenvolgende intervallen. Gemiste antwoorden bewijzen geen pakketverlies. Een radiopauze van 300 ms geeft een onderbreking aan. De oorzaak kan onbekend blijven. Frequenties zijn totalen. Live invoer volgt één slot. USB-latency is alleen beschikbaar in Xbox-modus. De signaalgrafiek bewaart 120 metingen. Diagnostiek en tellers blijven in RAM. Alleen handmatig exporteren maakt een CSV. Instellingen en koppelingen blijven bewaard.
 
-Standaard drukken L4 en L5 de linkerstick in en R4 en R5 de rechterstick. ••• stuurt de linker Windows-toets. Rumble, trackpadfeedback en het onthouden van de laatste modus staan standaard aan. Bij een upgrade blijft de eerdere keuze voor trackpadfeedback behouden. Beide trackpads werken standaard met klik.
+## Energie
 
-## Controleren
+USB Sleep vraagt standaard na 10 seconden aanhoudende USB-slaap om uitschakelen. Pas de vertraging aan bij Instellingen. Een USB-poort onder spanning garandeert geen slaapsignaal. Wekken hangt af van moederbord en Windows. Zet de controller zo nodig zelf aan. Gebruik +8 dBm en 250 Hz als uitgangspunt. Automatisch +4/+8 dBm is experimenteel. De optionele taakbalkapp Steam Battery volgt de eerste compatibele puck. Klik rechts voor modi, herstart, uitschakelen, trilling, meldingen en automatisch starten. Dubbelklik voor de suite. Een streepje betekent dat geen meting bevestigd is. Resterende minuten zijn een schatting na drie procentpunten daling in minstens vijf minuten. Laadstatus komt uit het radiorapport. De aanwezigheid van een USB-kabel wordt niet afzonderlijk gemeten.
 
-- **Xbox-modus** — houd de vier achterknoppen vast en druk op **X**. De USB-configuratie sluit. Druk op Win + R en voer `joy.cpl` uit om de knoppen te controleren.
-- **Bureaublad** — beweeg de rechter trackpad en klik links. Scroll met de linker trackpad en druk voor een rechtsklik. Druk kort op ••• om Start te openen.
-- **Geen verbinding** — gebruik alle achterknoppen + **A**, wacht op USB-herkenning en klik opnieuw op **Verbinden**. Controleer kabel, browser en USB-toestemming. Sluit eventuele andere configurators.
-- **Terug naar een oudere versie** — herhaal de DFU-stappen met je bewaarde UF2. Controleer daarna alle knoptoewijzingen. Het verwijderen van de Windows-app verandert de firmware niet.
+## Controle
 
-## Behuizing
-
-[Open het printprofiel op MakerWorld](https://makerworld.com/nl/models/3561024-openpuck-dongle-case-slide-in-sled-magnets?from=search#profileId-4075187)
-
-![Links de losse slede en rechts de buitenkant van de OpenPuck-behuizing](parts.jpg)
-
-Links zie je de geleiders van de slede. Rechts zie je de buitenkant met het OpenPuck-logo.
-
-![Van links naar rechts de geleiders, de opening en het bordje in de slede](housing.jpg)
-
-Leg de printplaat met de componenten naar boven in de slede, zoals op de rechterfoto. Controleer of de USB-C-aansluiting bereikbaar blijft. Schuif de slede zonder kracht in de behuizing.
+De schermafbeeldingen gebruiken gesimuleerde invoer. Versie 1.3.1 is nog niet op een fysieke Windows-pc met puck getest.

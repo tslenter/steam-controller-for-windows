@@ -1,109 +1,84 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0" || exit /b 1
-set "ROOT=%CD%"
-set "SCRIPT=%~f0"
-echo Steam Controller for Windows 1.2.1  /  GitHub v1.2.1-r2
+set "PUBLISH_FILE=%~f0"
 set "GH_HOST=github.com"
-set "REPO=tslenter/steam-controller-for-windows"
-set "URL=https://github.com/%REPO%"
-set "WORK=%TEMP%\SCW-v121-%RANDOM%-%RANDOM%"
 set "GIT_TERMINAL_PROMPT=0"
-set "EXE=SteamController-Windows-Setup-1.2.1.exe"
-set "UF2=SteamController-Windows-1.2.1.uf2"
-set "LANGUAGE_CHOICE=en"
-echo 1. English
-echo 2. Nederlands
-choice /C 12 /D 1 /T 10 /M "Language / Taal"
-if errorlevel 2 set "LANGUAGE_CHOICE=nl"
-set "PUSHQ=Commit the listed changes and push to main?"
-set "RELQ=Publish release v1.2.1-r2 with the installer and firmware?"
-set "FAILMSG=Stopped. Check the last message. No forced updates were made."
-set "EXISTS=Tag v1.2.1-r2 already exists. Check the release before proceeding."
-set "INPUTERR=Use the full 1.2.1 Unified or R2 ZIP. Check the files and download checksums."
-set "STOPMSG=Stopped. No new release was requested."
-if "%LANGUAGE_CHOICE%"=="nl" (
- set "PUSHQ=Getoonde wijzigingen vastleggen en naar main pushen?"
- set "RELQ=Release v1.2.1-r2 met installer en firmware publiceren?"
- set "FAILMSG=Gestopt. Controleer de laatste melding. Er is niets geforceerd."
- set "EXISTS=Tag v1.2.1-r2 bestaat al. Controleer de release."
- set "INPUTERR=Gebruik de ZIP van 1.2.1 Unified of R2. Controleer de bestanden en controlesommen."
- set "STOPMSG=Gestopt. Geen nieuwe release aangevraagd."
-)
-where git >nul || goto failed
-where gh >nul || goto failed
-where powershell.exe >nul || goto failed
-if not exist "Windows\Language.js" goto invalid
-if not exist "README.nl.md" goto invalid
-if not exist "downloads\SHA256SUMS" goto invalid
-powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; foreach($name in @($env:EXE,$env:UF2)){ $hash=(Get-FileHash -LiteralPath ('downloads\'+$name) -Algorithm SHA256).Hash; if((Get-Content -LiteralPath 'downloads\SHA256SUMS') -notcontains ($hash+'  '+$name)){exit 1} }" || goto invalid
-powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath ('downloads\'+$env:EXE)).Hash -ne '8f4e1eabaf6de258d8258ef89bb5c686f503f2e656a728cfd53f264390720447'){exit 1}; if((Get-FileHash -LiteralPath ('downloads\'+$env:UF2)).Hash -ne '861336c9060309f6ed6d4e74fa7e8f9ab00ec81411858715d12bf6fa186764ee'){exit 1}" || goto invalid
-gh auth status --hostname github.com || goto failed
-gh repo view "%REPO%" --json url -q .url || goto failed
-if exist "%WORK%" goto failed
-echo %WORK%
-git -c credential.helper= -c "credential.helper=!gh auth git-credential" clone --single-branch --branch main --no-tags "%URL%.git" "%WORK%" || goto failed
-cd /d "%WORK%" || goto failed
-call :checktag
-if errorlevel 1 goto failed
-for %%F in (OpenPuck\git_version.h OpenPuck\mode_xinput.cpp BUILD.nl.txt BUILD.txt PUBLISH.md README.md README.nl.md RELEASE.md Windows\Handleiding.txt Windows\Keys.js Windows\Language.js Windows\Manual.txt Windows\Setup.nsi Windows\Studio.html Windows\Studio.js docs\configurator-nl.png docs\configurator.png docs\download-nl.svg docs\download.svg docs\firmware-nl.svg docs\firmware.svg docs\handleiding.md docs\manual.md downloads\SHA256SUMS downloads\SteamController-Windows-Setup-1.2.1.exe tests\wizard.py downloads\SteamController-Windows-1.2.1.uf2) do (
- if not exist "%ROOT%\%%F" goto invalid
- if not exist "%%~dpF" (
-  mkdir "%%~dpF" || goto failed
- )
- copy /b /y "%ROOT%\%%F" "%%F" >nul || goto failed
- git add -- "%%F" || goto failed
-)
-copy /b /y "%SCRIPT%" "Publish-GitHub.cmd" >nul || goto failed
-powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $p=(Resolve-Path 'PUBLISH.md').Path; $s=[IO.File]::ReadAllText($p).Replace('v1.2.1 exists','v1.2.1-r2 exists').Replace('tag v1.2.1 al','tag v1.2.1-r2 al'); [IO.File]::WriteAllText($p,$s,[Text.UTF8Encoding]::new($false))" || goto failed
-git add -- Publish-GitHub.cmd PUBLISH.md || goto failed
-git diff --cached --quiet
-if errorlevel 2 goto failed
-if not errorlevel 1 goto release
-git --no-pager diff --cached --stat || goto failed
-echo %URL%  [main]
-echo git -C "%WORK%" diff --cached
-choice /C YN /M "%PUSHQ% Y = Yes / Ja"
-if errorlevel 2 goto stop
-if not errorlevel 1 goto stop
-git -c user.name="tslenter" -c user.email="tslenter@users.noreply.github.com" commit -m "Align firmware and installer versions and remove login startup in 1.2.1" || goto failed
-git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin HEAD:refs/heads/main || goto failed
-:release
-set "TARGET="
-for /f %%I in ('git rev-parse HEAD') do set "TARGET=%%I"
-if not defined TARGET goto failed
-gh api "repos/%REPO%/commits/main" --jq .sha > "%WORK%\.git\verified-main.txt" || goto failed
-set "REMOTE="
-set /p REMOTE=<"%WORK%\.git\verified-main.txt"
-if not "%REMOTE%"=="%TARGET%" goto failed
-echo %URL%/commit/%TARGET%
-choice /C YN /M "%RELQ% Y = Yes / Ja"
-if errorlevel 2 goto stop
-if not errorlevel 1 goto stop
-call :checktag
-if errorlevel 1 goto failed
-gh release create v1.2.1-r2 "downloads\%EXE%" "downloads\%UF2%" downloads\SHA256SUMS --repo "%REPO%" --target "%TARGET%" --title "Steam Controller for Windows 1.2.1 (revision 2)" --notes-file RELEASE.md || goto failed
-gh release view v1.2.1-r2 --repo "%REPO%" --json url,assets --jq ".url, .assets[].name" || goto failed
-cd /d "%ROOT%"
+powershell.exe -NoProfile -Command "$src=[IO.File]::ReadAllText($env:PUBLISH_FILE); & ([scriptblock]::Create(($src -split '(?m)^# BEGIN-PS\r?$',2)[1]))"
+set "RC=%errorlevel%"
 pause
-exit /b 0
-:checktag
-git -c credential.helper= -c "credential.helper=!gh auth git-credential" ls-remote --exit-code --tags origin refs/tags/v1.2.1-r2
-if errorlevel 3 exit /b 1
-if errorlevel 2 exit /b 0
-if errorlevel 1 exit /b 1
-echo %EXISTS%
-echo %URL%/releases/tag/v1.2.1-r2
-exit /b 1
-:invalid
-echo %INPUTERR%
-:failed
-echo %FAILMSG%
-cd /d "%ROOT%"
-pause
-exit /b 1
-:stop
-echo %STOPMSG%
-cd /d "%ROOT%"
-pause
-exit /b 0
+exit /b %RC%
+# BEGIN-PS
+$ErrorActionPreference='Stop'
+$repo='tslenter/steam-controller-for-windows'
+$url="https://github.com/$repo"
+$tag='v1.3.1'
+$base='733dad37b39dc019e2971f76df98a365b975a906'
+$root=(Get-Location).Path
+$work=Join-Path $env:TEMP ('Steam13-'+[guid]::NewGuid().ToString('N'))
+$nl=(Read-Host '1. English / 2. Nederlands [1]') -eq '2'
+function Say($en,$du){if($nl){$du}else{$en}}
+function RunCmd([string]$program,[string[]]$argv){
+ & $program @argv
+ if($LASTEXITCODE -ne 0){throw "$program $($argv[0]) ($LASTEXITCODE)"}
+}
+function LoginName {
+ $result= & gh api user --hostname github.com --jq '.login'
+ if($LASTEXITCODE -ne 0 -or !$result){throw 'Check GitHub CLI / gh auth login -h github.com -w'}
+ return (($result -join '').Trim())
+}
+try{
+ $login=LoginName
+ Write-Host "GitHub.com / $login"
+ if($login -ine 'tslenter'){
+  if($env:GH_TOKEN -or $env:GITHUB_TOKEN){throw 'Check GH_TOKEN / GITHUB_TOKEN'}
+  if((Read-Host (Say 'Switch to tslenter? [y/N]' 'Omschakelen naar tslenter? [j/N]')) -notmatch '^[yj]$'){exit 1}
+  RunCmd gh @('auth','switch','-h','github.com','-u','tslenter')
+  if((LoginName) -ine 'tslenter'){throw 'GitHub account'}
+ }
+ $files=@('Manifest.sha256')
+ foreach($line in Get-Content -LiteralPath 'Manifest.sha256'){
+  if($line -notmatch '^([a-f0-9]{64})  ([a-z0-9_./-]+)$'){throw "Manifest / $line"}
+  $rel=$Matches[2];$sum=$Matches[1]
+  if($rel.Contains('..') -or $rel.StartsWith('/') -or $rel.StartsWith('.git/')){throw $rel}
+  if((Get-FileHash -LiteralPath $rel -Algorithm SHA256).Hash -ine $sum){throw "SHA256 / $rel"}
+  $files+=$rel
+ }
+ RunCmd git @('-c','core.autocrlf=false','clone','--branch','main','--single-branch',"$url.git",$work)
+ Set-Location -LiteralPath $work
+ RunCmd git @('config','core.autocrlf','false')
+ $head=(RunCmd git @('rev-parse','HEAD')).Trim()
+ $old=@('downloads/SteamController-Windows-1.2.1.uf2','downloads/SteamController-Windows-Setup-1.2.1.exe')
+ foreach($f in $files){
+  $dest=Join-Path $work $f
+  $null=[IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dest))
+  Copy-Item -LiteralPath (Join-Path $root $f) -Destination $dest -Force
+ }
+ foreach($f in $old){if(Test-Path -LiteralPath $f){Remove-Item -LiteralPath $f}}
+ RunCmd git @('add','-A')
+ & git diff --cached --quiet
+ $diff=$LASTEXITCODE
+ if($diff -gt 1){throw 'git diff'}
+ $tagRefs=@(RunCmd git @('ls-remote','--tags','origin',"refs/tags/$tag"))
+ if($tagRefs.Count){
+  Write-Host (Say 'The tag already exists. Nothing was overwritten.' 'Deze tag bestaat al. Er is niets overschreven.')
+  RunCmd gh @('release','view',$tag,'-R',$repo,'--json','url','--jq','.url')
+  exit 0
+ }
+ if($diff -and $head -ne $base){throw (Say 'Main changed since packaging. Review changes before publishing.' 'Main is sinds het inpakken gewijzigd. Controleer eerst de wijzigingen.')}
+ RunCmd git @('--no-pager','diff','--cached','--stat')
+ Write-Host "$url / $tag"
+ if((Read-Host (Say 'Publish main and release v1.3.1? [y/N]' 'Main en release v1.3.1 publiceren? [j/N]')) -notmatch '^[yj]$'){exit 0}
+ if($diff){
+  RunCmd git @('-c','user.name=tslenter','-c','user.email=tslenter@users.noreply.github.com','commit','-m','Steam Controller for Windows 1.3.1 - Simplified setup and firmware updater')
+  RunCmd git @('-c','credential.helper=','-c','credential.helper=!gh auth git-credential','push','origin','main')
+ }
+ $commit=(RunCmd git @('rev-parse','HEAD')).Trim()
+ RunCmd gh @('release','create',$tag,'-R',$repo,'--target',$commit,'--title','Steam Controller for Windows 1.3.1','--notes-file','RELEASE.md','downloads/SteamController-Windows-Setup-1.3.1.exe','downloads/SteamController-Windows-1.3.1.uf2','downloads/SHA256SUMS')
+ Write-Host "$url/releases/tag/$tag"
+ exit 0
+}catch{
+ Write-Host $_.Exception.Message -ForegroundColor Red
+ Write-Host (Say 'Stopped. No forced updates.' 'Gestopt. Geen geforceerde updates.')
+ exit 1
+}

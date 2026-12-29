@@ -1,3 +1,4 @@
+#include "studio.h"
 #include "haptics.h"
 #include "bonds.h"
 #include "config.h"
@@ -410,9 +411,10 @@ bool hapticSteamRumble(uint16_t lowFreq, uint16_t highFreq, uint8_t slot)
 	for (uint8_t i = 0; i < reps; i++)
 		if (relayEnqueue(0x80, p, sizeof p, true, slot))
 			queued = true;
-	if (!queued)
-		return false;
-	g_rumble80Ms[slot] = millis();
+	static bool failed[NSLOT];
+ if(!queued){rumbleFails++;failed[slot]=true;return false;}
+ if(failed[slot]){rumbleRestored++;failed[slot]=false;}
+ g_rumble80Ms[slot] = millis();
 	g_rumble80On[slot] = on;
 	return true;
 }
@@ -754,11 +756,12 @@ void hapticRfJournalBuilderTick(uint8_t participantMask)
 		g_rfJournalBuilderTickStop = 1;
 }
 
-void hapticTestRumble()
+void hapticTestRumble(){scTest(0);}
+void scTest(uint8_t which)
 {
 	for (uint8_t s = 0; s < NSLOT; s++)
 		if (hapticLinkUp((int)s))
-			hapticSteamRumble(RUMBLE_TEST_AMP, RUMBLE_TEST_AMP, s);
+			hapticSteamRumble(which==2?0:RUMBLE_TEST_AMP, which==1?0:RUMBLE_TEST_AMP, s);
 	g_rumbleTestStop = millis() + RUMBLE_TEST_MS;
 	if (!g_rumbleTestStop)
 		g_rumbleTestStop = 1;
@@ -927,7 +930,7 @@ void hapticTask()
 	// g_suspendOff: opt out of the power-off entirely -- keeps the controller awake through host sleep so its
 	// short-Steam-press remote wakeup stays available (see haptics.h). Disarm either way so re-enabling it
 	// mid-suspend can't fire late.
-	if (suspArmed && vbus && (millis() - suspSinceMs) >= SUSPEND_OFF_MS) {
+	if (suspArmed && vbus && (millis() - suspSinceMs) >= (uint32_t)sc[9]*1000u) {
 		if (g_suspendOff)
 			hapticSendShutdown();
 		suspArmed = false; // fire once per suspend

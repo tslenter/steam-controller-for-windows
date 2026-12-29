@@ -1,3 +1,4 @@
+#include "studio.h"
 #include "wake_hid.h"
 #include "usb_tx.h"
 #include <Adafruit_TinyUSB.h>
@@ -6,7 +7,7 @@
 // child and arms IT as the wake source, so the wake nudge (wakeHidMove, driven from the puck wake path) must
 // ride THIS interface -- a report on the gamepad slot lands on an interface the host never allow-listed. (A boot
 // keyboard didn't enumerate on Windows and suppressed the wake the mouse class provides.)
-static const uint8_t WAKE_HID_DESC[] = { TUD_HID_REPORT_DESC_MOUSE() };
+static const uint8_t WAKE_HID_DESC[] = { TUD_HID_REPORT_DESC_MOUSE(HID_REPORT_ID(1)),SC_COLLECTION };
 static Adafruit_USBD_HID g_wakeHid;
 static bool g_wakeHidPresent = false;
 
@@ -17,7 +18,7 @@ void wakeHidBegin()
 	g_wakeHid.setStringDescriptor("OpenPuck Wake");
 	g_wakeHid.setReportDescriptor(WAKE_HID_DESC, sizeof WAKE_HID_DESC);
 	g_wakeHid.setPollInterval(10);
-	g_wakeHid.begin();
+	scBind(g_wakeHid);g_wakeHid.begin();
 	g_wakeHidPresent = true;
 }
 
@@ -43,7 +44,7 @@ bool wakeHidMove(int8_t dx, int8_t dy)
 	m.y = dy;
 	m.wheel = 0;
 	m.pan = 0;
-	usbTxHid(&g_wakeHid, 0, &m, sizeof m);
+	usbTxHid(&g_wakeHid, 1, &m, sizeof m);
 	return true;
 }
 

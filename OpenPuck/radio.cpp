@@ -1,3 +1,4 @@
+#include "studio.h"
 #include "radio.h"
 #include "bonds.h" // g_slot[]
 #include "config.h"
@@ -161,7 +162,7 @@ void rfConfig(uint8_t ch)
 	// the extra 8dB of headroom directly cuts missed-poll dropouts. USB-powered,
 	// so the higher current draw is free.
 	NRF_RADIO->TXPOWER =
-		(RADIO_TXPOWER_TXPOWER_Pos8dBm << RADIO_TXPOWER_TXPOWER_Pos);
+		((lowerPower?RADIO_TXPOWER_TXPOWER_Pos4dBm:RADIO_TXPOWER_TXPOWER_Pos8dBm) << RADIO_TXPOWER_TXPOWER_Pos);
 #if defined(RADIO_MODECNF0_RU_Fast)
 	NRF_RADIO->MODECNF0 = (RADIO_MODECNF0_RU_Fast << RADIO_MODECNF0_RU_Pos);
 #endif

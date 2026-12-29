@@ -50,7 +50,8 @@ class PadMouse {
 	bool rt = false, lt = false;
 	bool rightPressed = false, leftPressureDown = false;
 	bool leftNativeDown = false, leftNativePrevious = false;
-	int32_t px = 0, py = 0, pl = 0;
+	int32_t smoothX=0,smoothY=0;
+ int32_t px = 0, py = 0, pl = 0;
 	int32_t remX = 0, remY = 0, remWheel = 0;
 	int32_t dx = 0, dy = 0, wheel = 0;
 	uint8_t buttons = 0, lastButtons = 0;
